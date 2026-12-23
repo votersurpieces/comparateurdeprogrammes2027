@@ -20,7 +20,7 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.05;letter-spacing:-.02em;margi
 .brand span{color:var(--mut);font-weight:600}
 .tag{margin:6px 0 0;max-width:70ch;color:var(--mut)}
 nav{position:sticky;top:0;z-index:5;background:#111;color:#fff}
-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .navw{display:flex;align-items:flex-start;gap:4px}#tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}@media (min-width:760px){#tabs{flex-wrap:wrap}}
 nav a{flex:none;text-decoration:none;color:#d6d6d0;padding:13px 12px;font-weight:600;border-bottom:4px solid transparent;white-space:nowrap}
 nav a[aria-current=page]{color:#fff;border-color:var(--hi)}
 nav a:focus-visible{outline:2px solid var(--hi);outline-offset:-4px}
@@ -213,7 +213,7 @@ footer{border-top:3px solid var(--ink);padding-block:18px 40px;color:var(--mut);
 .cc-lab em{font-style:normal;font-size:12px;font-weight:700;line-height:1.15;text-align:center;color:#191919}
 .cc figcaption{display:flex;align-items:center;gap:8px;font-size:13px;color:#4a4a45;margin-top:10px}
 .cc .dash{flex:0 0 26px;border-top:2.5px dashed #191919}
-@media (max-width:640px){.cc-lab em{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;font-size:11.5px}}
+@media (max-width:640px){.cc-lab em{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;font-size:11.5px}.cc-lab em small{display:inline;margin:0}.cc-lab em small::before{content:' · '}}
 .glo dl{margin:6px 0 0}.glo dt{font-weight:700;margin-top:8px}.glo dd{margin:2px 0 0}
 .special{border:2px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin:18px 0}
 .sbar{margin:6px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--plane)}
@@ -390,3 +390,35 @@ details.thp .row{flex-wrap:wrap;gap:6px}
 .cocb .cocl{justify-content:center;font-size:13px}
 .cocb .tq{min-width:22px;height:22px}
 .cocb-p{margin:14px 0 6px}
+
+.cc-lab em small{display:block;font-weight:400;font-size:11px;color:#4a4a45;margin-top:2px}
+.cc .cc-n{margin:6px 0 0;font-size:12.5px}
+@media (max-width:640px){.cc-lab em small{display:inline;margin:0}.cc-lab em small::before{content:" · "}}
+/* Titres de page centrés, texte d intro centré dessous */
+h2{text-align:center}
+.lead{text-align:center;margin-left:auto;margin-right:auto}
+.lead+.note,h2+.note{text-align:center;max-width:72ch;margin-left:auto;margin-right:auto}
+
+/* Menu déroulant : toutes les pages */
+.menu{position:relative;flex:none}
+.menu>summary{list-style:none;cursor:pointer;padding:13px 12px;font-weight:700;color:var(--bleu);display:flex;align-items:center;gap:8px;border-bottom:4px solid transparent;white-space:nowrap;user-select:none}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary:hover,.menu[open]>summary{color:var(--rouge)}
+.menu>summary:focus-visible{outline:2px solid var(--hi);outline-offset:-4px}
+.burg{display:inline-flex;flex-direction:column;gap:3px}.burg i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+.menu .mp{position:absolute;left:0;top:100%;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14);border-radius:12px;padding:6px 6px 10px;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;z-index:30}
+nav .menu .mp a{display:block;padding:8px 10px;border:0;border-radius:8px;white-space:normal;font-weight:600;color:var(--bleu)}
+nav .menu .mp a:hover{background:var(--line);color:var(--rouge)}
+nav .menu .mp a[aria-current=page]{color:var(--rouge);background:rgba(0,0,0,.04)}
+.menu .mp .mg{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:12px 10px 4px}
+
+/* En-tête justifié : chaque ligne a la largeur du titre (réglée par fitHead dans app.js) */
+.hc{display:flex;flex-direction:column;align-items:center}
+.hc>p{white-space:nowrap}
+.elec{display:flex;border-radius:0;box-shadow:0 0 0 1.5px var(--line)}
+.elec span{flex:1 1 auto;text-align:center;padding:.42em .6em}
+header .split{display:flex;flex-direction:column;align-items:center;gap:2px}
+header .split .hs{display:none}
+header .split .hl{display:block;white-space:nowrap}
+.dates .d1{font-weight:600;color:var(--ink)}
+.dates .dsh{display:none}.dates.short .dl{display:none}.dates.short .dsh{display:inline}.dates sup{font-size:.7em;line-height:0}
