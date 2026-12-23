@@ -422,3 +422,4 @@ header .split .hs{display:none}
 header .split .hl{display:block;white-space:nowrap}
 .dates .d1{font-weight:600;color:var(--ink)}
 .dates .dsh{display:none}.dates.short .dl{display:none}.dates.short .dsh{display:inline}.dates sup{font-size:.7em;line-height:0}
+.secu{margin:8px 0 0;padding:7px 10px;background:#fff6e0;border-left:3px solid #d99a00;font-size:14.5px}
