@@ -3552,3 +3552,12 @@ DEV.dupontaignan={l:{pub:[-1,"présomption de légitime défense pour les polici
  f:{prot:[1,"pensions et APL indexées sur l'inflation, 30 000 aides-soignant·es, allocations familiales dès le premier enfant (pour les Français et les étrangers installés depuis cinq ans)"],accueil:[-1,"asile seulement à la frontière, demandeurs assignés à résidence, migrants secourus en mer ramenés à leur point de départ, mineurs isolés renvoyés"],asso:[1,"guichet unique et marchés publics ouverts à l'économie sociale et solidaire, Pass'Sport pour tous les 6-18 ans"]},
  u:[["Immigration (debout-la-france.fr)",SRC.ndImm],["Femmes (debout-la-france.fr)",SRC.ndFem],["Sécurité (debout-la-france.fr)",SRC.ndSecu],["Sport et associations (debout-la-france.fr)",SRC.ndAsso]]};
 })();
+/* ===== Précisions (23 déc. 2026, soir) ===== */
+(()=>{const i=TH.pa.meth.findIndex(m=>m.startsWith("Un gain qui vient d'une baisse des cotisations"));if(i>=0)TH.pa.meth[i]=TH.pa.meth[i].replace("Ses défenseurs répondent qu'un travail moins taxé crée des emplois, donc des cotisations.","Ses défenseurs répondent qu'un travail moins taxé crée des emplois, donc des cotisations. Les évaluations publiques trouvent un effet sur l'emploi, mais limité au regard du coût : environ 100 000 emplois pour 18 Md€ en 2016 pour le CICE selon France Stratégie (près de 240 000 pour le CICE et le pacte de responsabilité selon la Banque de France), et pas d'effet repéré sur l'investissement.");
+const CV=" Le projet ne dit pas ce qui arriverait aux mineur·es, aux étrangers ni aux personnes privées du droit de vote.";
+TH.sante.d.dupontaignan.d.rac[2]+=" ; le projet ne dit pas ce qui arriverait aux mineur·es, aux étrangers ni aux personnes privées du droit de vote";
+DEMO.dupontaignan.why+=CV;
+DEV.dupontaignan.l.pub[1]+=" (sans préciser le cas des mineur·es ni des étrangers)";
+POS.institutions.dupontaignan[0]=POS.institutions.dupontaignan[0].replace("carte Vitale activée seulement pour qui vote","carte Vitale activée seulement pour qui vote (sans préciser le cas des mineur·es, des étrangers ni des personnes privées du droit de vote)");
+POS.travail.zemmour[0]="« Fin de l'assistanat » (37 Md€, sans dire quelles aides sont visées) ; RSA limité à trois ans ; aides sociales retirées aux délinquants";
+})();
