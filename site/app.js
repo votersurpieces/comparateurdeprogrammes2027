@@ -310,7 +310,7 @@ function vAlign(){
 const EFF={g:['v','Gagnant·e'],m:['o','Effets mitigés'],p:['r','Perdant·e'],x:['x','Pas encore vérifié'],n:['g','Rien de prévu']};
 function calcCell(pr,c){const e=pr.c[c.id];if(e)return e;
   return c.prog.s==='aucun'?['n',['lepen','roussel','zemmour'].includes(c.id)?'Pas de programme 2027 publié : rien à calculer.':'Pas de programme publié : rien à calculer.',null,'']:['x','Pas encore vérifié pour cette situation.',null,''];}
-function thEvTxt(){const n=Object.keys(DEV).length+(typeof DEV_VAGUE!=='undefined'?Object.keys(DEV_VAGUE).length:0);const w=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'][n]||String(n);return `Évaluées pour l'instant : ${w} candidatures, parmi les mieux placées dans les sondages, sources officielles à l'appui. Les autres suivront, dans l'ordre des sondages.`}
+function thEvTxt(){const n=Object.keys(DEV).length+(typeof DEV_VAGUE!=='undefined'?Object.keys(DEV_VAGUE).length:0);const w=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'][n]||String(n);return `Évaluées pour l'instant : ${w} candidatures, parmi les mieux placées dans les sondages, sources officielles à l'appui. Les autres suivront, dans l'ordre des sondages. Même règle pour toutes : sans programme 2027, on prend d'abord ses documents de campagne de 2026, puis son programme de 2022, et la fiche le signale.`}
 function vCalc(){
   const pr=EFFETS.find(p=>p.id===st.calc)||null;
   const btns=EFFETS.map(p=>`<button type="button" data-prof="${p.id}" aria-pressed="${pr&&p.id===pr.id?'true':'false'}">${esc(p.l)}</button>`).join('');
