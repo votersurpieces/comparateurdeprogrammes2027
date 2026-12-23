@@ -1,0 +1,9 @@
+{
+  // Site statique servi par Cloudflare : le dossier site/ est fabriqué par build.py.
+  "name": "comparateurdeprogrammes2027",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "single-page-application"
+  }
+}
