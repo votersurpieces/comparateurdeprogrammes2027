@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://comparateurdeprogrammes2027.fr/sitemap.xml
