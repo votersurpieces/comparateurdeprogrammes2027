@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SRC, 'site')
 DOMAIN = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.exemple.fr').rstrip('/')
-ASSETS = ['app.css', 'app.js', 'data.js', 'lfi.js', 'ne.js', 'favicon.svg']
+ASSETS = ['app.css', 'app.js', 'data.js', 'lfi.js', 'ne.js', 'favicon.svg', 'google0682e8126ffad622.html']
 
 def prepare():
     shutil.rmtree(OUT, ignore_errors=True)
