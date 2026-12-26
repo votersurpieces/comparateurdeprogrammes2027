@@ -4154,3 +4154,10 @@ DEV.mikolajczak={l:{pub:[1,"parquet rendu indépendant du ministère de la Justi
 
 /* Candidatures pas encore déclarées : comptées à part sur l'accueil (26 déc. 2026) */
 CANDS.forEach(c=>{if(c.id==="lassalle")c.nondecl=1});
+
+/* ===== Mélenchon : plan thématique santé (nov. 2026), lu en entier le 26 déc. 2026 ; notes inchangées ===== */
+(()=>{const U="https://melenchon2027.fr/programme/plans-thematiques/sante/";SRC.lfiPlanSante=U;
+const p=POS.sante.melenchon;POS.sante.melenchon=NBW(["« 100 % Sécu » : complémentaires intégrées à la Sécurité sociale, soins prescrits remboursés à 100 % (dentaire, optique et audition compris) ; franchises médicales supprimées ; 100 000 soignant·es et médecins de plus à l'hôpital et 300 000 dans le médico-social et les Ehpad, avec des effectifs minimum par patient·e ; urgences et maternités rouvertes pour un service de santé public à moins de 30 minutes ; installation des médecins régulée et centres de santé publics ; 2 500 postes de psychologues et au moins 360 lits de pédopsychiatrie ; hôpital sorti du tout-T2A ; cannabis légalisé sous monopole d'État","L'Avenir en commun et plan thématique santé, nov. 2026",p[2],p[3]||""]);
+if(DEV.melenchon&&DEV.melenchon.l&&DEV.melenchon.l.soi)DEV.melenchon.l.soi[1]+=" ; cannabis légalisé sous monopole d'État (plan santé)";
+FX("melenchon","docs",d=>d?Object.assign({},d,{d:"26 déc. 2026",t:d.t+" Ses 13 plans thématiques complètent ce programme : le plan santé a été lu en entier le 26 déc. 2026, les 12 autres restent à lire.",u:(d.u||[]).concat([["Plan thématique santé",U]])}):d);
+})();
