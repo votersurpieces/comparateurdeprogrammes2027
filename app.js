@@ -684,9 +684,12 @@ function setMeta(h){if(!PATHMODE)return;let t,d;
   const setM=(sel,attr,val)=>{let m=document.head.querySelector(sel);if(!m){m=document.createElement('meta');const [k,v]=attr;m.setAttribute(k,v);document.head.appendChild(m)}m.setAttribute('content',val)};
   const desc=cut(d||META.candidats[1],158);
   setM('meta[name="description"]',['name','description'],desc);setM('meta[property="og:title"]',['property','og:title'],t||SITE.nom);setM('meta[property="og:description"]',['property','og:description'],desc);
+  {const b=(SITE.url||location.origin).replace(/\/$/,''),img=b+'/og.png';
+   [['og:type','website'],['og:site_name','Comparateur de programmes 2027'],['og:locale','fr_FR'],['og:url',b+h2p(h).replace(/#.*$/,'')],['og:image',img],['og:image:width','1200'],['og:image:height','630'],['og:image:alt','Comparateur de programmes 2027 : toutes les candidatures, les mêmes règles, une source pour chaque information']].forEach(([k,v])=>setM(`meta[property="${k}"]`,['property',k],v));
+   [['twitter:card','summary_large_image'],['twitter:image',img]].forEach(([k,v])=>setM(`meta[name="${k}"]`,['name',k],v))}
   {let j=document.getElementById('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';document.head.appendChild(j)}
    const base=(SITE.url||location.origin).replace(/\/$/,''),url=base+h2p(h).replace(/#.*$/,'');
-   const g=[{"@type":"WebSite","@id":base+"/#site","name":SITE.nom,"url":base+"/","inLanguage":"fr-FR"},{"@type":"WebPage","url":url,"name":document.title,"description":desc,"inLanguage":"fr-FR","isPartOf":{"@id":base+"/#site"},"dateModified":"2026-12-23"}];
+   const g=[{"@type":"WebSite","@id":base+"/#site","name":SITE.nom,"url":base+"/","inLanguage":"fr-FR"},{"@type":"WebPage","url":url,"name":document.title,"description":desc,"inLanguage":"fr-FR","isPartOf":{"@id":base+"/#site"},"dateModified":"2026-12-26"}];
    if(h.startsWith('c-')&&CB[h.slice(2)]){const c=CB[h.slice(2)];g[1].about={"@type":"Person","name":c.nom,"memberOf":{"@type":"Organization","name":c.parti}};g.push({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Candidats","item":base+"/"},{"@type":"ListItem","position":2,"name":c.nom,"item":url}]})}
    j.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g})}
   let l=document.head.querySelector('link[rel="canonical"]');if(SITE.url){if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=SITE.url.replace(/\/$/,'')+h2p(h).replace(/#.*$/,'')}}
