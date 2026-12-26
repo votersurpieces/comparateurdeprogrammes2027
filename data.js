@@ -3967,3 +3967,17 @@ DEV.branco={l:{pub:[-1,"tribunal spécial rétroactif, revenus fiscaux et peines
  f:{prot:[0,"RSA dès 18 ans, revenu minimal universel, sécurité sociale intégrale, crèche opposable ; mais APL, prime d'activité et allocation de rentrée scolaire supprimées, chômage dégressif, licenciement simplifié proposé par référendum"],accueil:[0,"asile à deux niveaux et regroupement familial conditionné ; mais rétention raccourcie et régularisations sous conditions"],asso:[-1,"syndicalisation obligatoire, syndicats de police dissous, réduction d'impôt sur les dons limitée aux associations agréées"]},
  why:"La Voie, programme intégral (845 mesures), lu en entier.",u:U};
 })();
+
+/* ===== Jean-Luc Mélenchon : « L'Avenir en commun », 5e édition, 22 chapitres sur melenchon2027.fr, lus en entier le 23 déc. 2026. Aucune note ne change ; faits ajoutés ou précisés. ===== */
+(()=>{const A=(o,i,x)=>{o[i]=o[i]+NBW(x)};
+const m=POS.monde.melenchon;m[0]=m[0].replace("Sortie du commandement intégré de l'OTAN",NBW("Sortie immédiate du commandement intégré de l'OTAN, puis de l'OTAN elle-même, par étapes ; refus de consacrer 5 % du PIB à la défense, comme le demandent les États-Unis"));
+const pa=TH.pa.d.melenchon.d;
+A(pa.med,2," ; première tranche d'électricité, de gaz et d'eau gratuite ; aides au logement +10 % ; taxe d'habitation rétablie, calculée selon les revenus, dont 80 % des ménages seraient exonérés");
+A(pa.fam,2," ; crédit d'impôt par enfant, montant non précisé ; mais fin du quotient conjugal : un couple marié aux revenus inégaux peut payer plus d'impôt");
+const cl=TH.clim.d.melenchon.d;
+A(cl.tra,2," ; mais moratoire sur les zones à faibles émissions (ZFE) dans leur forme actuelle");
+A(cl.ele,2," ; nouveaux réacteurs EPR2 abandonnés, aucun réacteur prolongé au-delà de 60 ans");
+const d=DEMO.melenchon;d.why=d.why.replace("Point discuté",NBW("Il prévoit aussi le vote obligatoire et le vote à 16 ans ; une loi d'amnistie pour des syndicalistes, des Gilets jaunes et des militant·es condamné·es pour leur participation à la vie publique ; l'interdiction des sondages politiques tant que les candidat·es ne sont pas connu·es ; l'élection par le Parlement des présidents de France Télévisions et de Radio France. Point discuté"));
+A(DEV.melenchon.l.pub,1," ; mais sondages politiques interdits tant que les candidat·es ne sont pas connu·es");
+const x=EXTRA.melenchon.docs;x.t=NBW("L'Avenir en commun, 5e édition (1 069 mesures selon LFI), lu en entier sur son site, ses 22 chapitres ; des plans thématiques, quatre plans d'investissement détaillés (BTP et logement, automobile, textile, restauration de la nature), les accords de coalition avec ses alliés, et un budget 2027 de 24 pages chiffré mesure par mesure.");
+})();
