@@ -723,21 +723,7 @@ function route(){
   const at=tabs.find(a=>a.dataset.t===tab);if(at){const w=at.parentElement,x=at.offsetLeft-w.offsetLeft;if(x<w.scrollLeft||x+at.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=x-12}
   {const PC=Object.values(PRGS).find(p=>h===p.base+'-calcul');if(PC){drawCalc(PC);fixLinks(main)}}
 }
-function fitHead(){const hc=document.querySelector('header .hc');if(!hc)return;const t=hc.querySelector('.site-t'),e=hc.querySelector('.elec'),g=hc.querySelector('.tag'),d=hc.querySelector('.dates');if(!t)return;
-  const cs=getComputedStyle(hc),avail=hc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const nat=el=>{const o=el.style.cssText;el.style.display='inline-block';el.style.width='auto';const w=el.getBoundingClientRect().width;el.style.cssText=o;return w};
-  const natAt=(el,f)=>{el.style.fontSize=f+'px';el.style.letterSpacing='';el.style.wordSpacing='';return nat(el)};
-  /* remplit la largeur W : espacement des lettres d'abord (au plus 0,15 em), puis des mots */
-  const fill=(el,W,f)=>{const w=natAt(el,f),tx=el.textContent.trim(),ex=W-w;if(ex>0.5){const n=Math.max(1,tx.length-1),ls=Math.min(ex/n,f*.15);el.style.letterSpacing=ls+'px';const rest=W-nat(el),sp=(tx.match(/ /g)||[]).length;if(rest>0.5&&sp)el.style.wordSpacing=(rest/sp)+'px'}el.style.width=W+'px'};
-  const fitFs=(el,W)=>100*W/natAt(el,100);
-  [t,e,g,d].forEach(x=>{if(x){x.style.cssText='';x.classList.remove('split','short');x.querySelectorAll('.hl').forEach(s=>s.style.cssText='')}});
-  const fsT=Math.min(64,fitFs(t,Math.min(avail,900)));t.style.fontSize=fsT+'px';const W=Math.floor(nat(t));t.style.width=W+'px';
-  if(e){const f=Math.min(30,fitFs(e,W));e.style.fontSize=f+'px';e.style.width=W+'px'}
-  const line=(p,max,min)=>{if(!p)return;const f=fitFs(p,W);if(f>=min){fill(p,W,Math.min(f,max));return}
-    p.style.cssText='';p.classList.add('split');p.style.width=W+'px';const L=[...p.querySelectorAll('.hl')];const fl=Math.min(max,...L.map(s=>fitFs(s,W)));L.forEach(s=>fill(s,W,fl))};
-  line(g,Math.max(13,fsT*.46),11);if(d){d.classList.remove('short');if(fitFs(d,W)<11.5)d.classList.add('short');d.style.cssText='';fill(d,W,Math.min(Math.max(11,fsT*.27),fitFs(d,W)))}
-}
-fitHead();window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHead,80)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
+
 const toAnchor=()=>{const m=location.hash==='#methode'&&document.getElementById('methode');if(m)m.scrollIntoView();return !!m};
 if(PATHMODE){
   if(location.hash.length>1&&location.hash!=='#methode')history.replaceState(null,'',h2p(decodeURIComponent(location.hash.slice(1))));

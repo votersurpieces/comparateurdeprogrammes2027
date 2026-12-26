@@ -424,3 +424,58 @@ header .split .hl{display:block;white-space:nowrap}
 .dates .dsh{display:none}.dates.short .dl{display:none}.dates.short .dsh{display:inline}.dates sup{font-size:.7em;line-height:0}
 .secu{margin:8px 0 0;padding:7px 10px;background:#fff6e0;border-left:3px solid #d99a00;font-size:14.5px}
 .elec{flex-wrap:nowrap!important;white-space:nowrap}.elec span{min-width:0;white-space:nowrap}
+
+/* ===== v31 : style sobre de service public (sans logo ni police de l'État : site citoyen, non officiel) ===== */
+:root{--bleu:light-dark(#000091,#8b8bf5);--rouge:light-dark(#c9191e,#ff6f6f);--plane:light-dark(#f6f6f6,#242424);--line:light-dark(#dddddd,#3a3a3a);--bg:light-dark(#ffffff,#161616);--ink:light-dark(#161616,#eeeeee);--mut:light-dark(#3a3a3a,#cecece)}
+header.hd{text-align:left;padding:0;border-bottom:1px solid var(--line);background:var(--bg)}
+.hcit{background:var(--plane);font-size:13px;color:var(--mut);padding-block:5px}
+.hcit a{color:var(--bleu)}
+.hdw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:16px 14px}
+.hb{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);min-width:0;flex:1 1 320px}
+.hm{display:flex;flex:none;width:30px;height:40px;border:1px solid var(--line)}
+.hm i{flex:1}.hm i:nth-child(1){background:#000091}.hm i:nth-child(2){background:#fff}.hm i:nth-child(3){background:#e1000f}
+.htx{display:flex;flex-direction:column;min-width:0}
+.hk{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bleu)}
+.ht{font-size:clamp(21px,5.4vw,26px);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.hbl{font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.hinfo{flex:0 1 auto;max-width:100%}
+.hinfo p{margin:0;overflow-wrap:anywhere}
+.hd1{font-size:15px;font-weight:700}
+.hd2{font-size:13px;color:var(--mut);line-height:1.35}
+@media (min-width:860px){.hinfo{text-align:right;max-width:340px}}
+@media (max-width:520px){.hdw{padding-block:12px 10px}.hb{gap:12px}.hm{width:24px;height:32px}.hinfo{padding-left:36px}}
+/* barre de rubriques */
+nav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,18,.06)}
+nav a{color:var(--ink);font-weight:500;padding:14px 12px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--bleu);background:var(--plane)}
+nav a[aria-current=page]{color:var(--bleu);font-weight:700;border-color:var(--bleu)}
+nav a:focus-visible,.menu>summary:focus-visible{outline:2px solid var(--bleu);outline-offset:-3px}
+.menu>summary{color:var(--bleu);padding:14px 12px;border-bottom:2px solid transparent}
+.menu>summary:hover,.menu[open]>summary{color:var(--bleu);background:var(--plane)}
+.menu .mp{background:var(--bg);border-radius:4px}
+nav .menu .mp a{color:var(--ink);border-radius:0}
+nav .menu .mp a:hover{background:var(--plane);color:var(--bleu)}
+nav .menu .mp a[aria-current=page]{color:var(--bleu);background:var(--plane);box-shadow:inset 2px 0 0 var(--bleu)}
+@media (max-width:759px){#tabs{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}}
+/* titres, encadrés, boutons */
+h2,.lead,.lead+.note,h2+.note{text-align:left;margin-left:0;margin-right:0}
+h2{font-weight:700;letter-spacing:-.01em}
+.hero{text-align:left}
+.hn{color:var(--ink);font-weight:700}
+.hn b{color:var(--bleu);font-size:1em}
+.hnote{text-align:left}
+.ordb{margin-inline:0}
+.ordb button{border-radius:0;border:1px solid var(--bleu);color:var(--bleu);font-weight:600;min-height:44px}
+.ordb button:hover{background:var(--plane);border-color:var(--bleu)}
+.ordb button[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:var(--bg)}
+.btn,.choice button{border-radius:0}
+.panel{border-radius:0}
+.card{border-radius:0}
+.card:hover{border-color:var(--bleu);border-left-color:var(--pc,var(--bleu))}
+.card:focus-visible{outline:2px solid var(--bleu)}
+a:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+footer{border-top:2px solid var(--bleu);background:var(--plane);color:var(--mut)}
+footer a{color:var(--bleu)}
+@media (min-width:760px){#tabs{flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+nav a{font-size:15.5px}
+.cocb{border-radius:0}
