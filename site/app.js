@@ -133,10 +133,10 @@ function clsBox(){return `<details class="panel clsbox"><summary><b>Comment nous
   <p class="note">L'étiquette officielle du ministère de l'Intérieur reste affichée sur chaque carte, pour comparer. Les candidatures dont nous n'avons pas encore lu le programme avec cette grille sont à part : « non classables pour l'instant ». <a href="#methode">Toute la méthode</a></p></details>`}
 function vHome(){
   const ob=(k,t)=>`<button type="button" data-ordre="${k}" aria-pressed="${ORDRE===k}"><b>${t}</b></button>`;
-  const ret=CANDS.filter(c=>c.retire);
-  const head=`<div class="hero"><h1 class="hn"><b>${CANDS.length-ret.length}</b> candidatures déclarées à la présidentielle 2027</h1><p class="hq">Dans quel ordre voulez-vous les voir ?</p></div>
+  const ret=CANDS.filter(c=>c.retire),nd=CANDS.filter(c=>c.nondecl&&!c.retire);
+  const head=`<div class="hero"><h1 class="hn"><b>${CANDS.length-ret.length-nd.length}</b> candidatures déclarées à la présidentielle 2027</h1><p class="hq">Dans quel ordre voulez-vous les voir ?</p></div>
   <div class="ordb" role="group" aria-label="Ordre d'affichage des candidatures">${ob('alea','Tirage au sort')}${ob('gd','Gauche → droite')}${ob('dg','Droite → gauche')}${SBLACK?'':ob('sond','Sondages')}</div>
-  <p class="note hnote">Par défaut, l'ordre est tiré au sort à chaque visite : on lit davantage les premiers noms. <a href="#methode">Pourquoi</a></p>${ret.map(c=>`<p class="note hnote">${esc(c.nom)} ne se présente plus (${esc((c.flag||'').replace(/^./,x=>x.toLowerCase()))}). <a href="#c-${c.id}">Sa page reste consultable</a>.</p>`).join('')}`;
+  <p class="note hnote">Par défaut, l'ordre est tiré au sort à chaque visite : on lit davantage les premiers noms. <a href="#methode">Pourquoi</a></p>${ret.map(c=>`<p class="note hnote">${esc(c.nom)} ne se présente plus (${esc((c.flag||'').replace(/^./,x=>x.toLowerCase()))}). <a href="#c-${c.id}">Sa page reste consultable</a>.</p>`).join('')}${nd.map(c=>`<p class="note hnote">${esc(c.nom)} n'a pas encore déclaré sa candidature : elle n'est pas comptée. <a href="#c-${c.id}">Sa page est consultable</a>.</p>`).join('')}`;
   const grid=cs=>`<div class="grid ${st.col?'':'nocol'}">${cs.map(card).join('')}</div>`;
   let body;
   if(ORDRE==='alea')body=grid(ORD);

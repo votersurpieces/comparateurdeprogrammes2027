@@ -4151,3 +4151,6 @@ DEV.mikolajczak={l:{pub:[1,"parquet rendu indépendant du ministère de la Justi
  set("Les juges","parquet complètement indépendant du ministère de la Justice");}
 {const s=F12("smic");if(s&&s.cmp&&!s.cmp.some(r=>r[0]==="mikolajczak"))s.cmp.push(NBW(["mikolajczak","Pas de mesure sur le Smic","« L'essentiel » renvoie le pouvoir d'achat au programme complet."]));}
 })();
+
+/* Candidatures pas encore déclarées : comptées à part sur l'accueil (26 déc. 2026) */
+CANDS.forEach(c=>{if(c.id==="lassalle")c.nondecl=1});
