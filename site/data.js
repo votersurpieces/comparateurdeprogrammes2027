@@ -4525,3 +4525,62 @@ P("santenv","Plan contre la pollution des mers : 30 % d'aires marines protégée
 P("pompiers","Pas de mesure sur les moyens des secours ; seulement des peines planchers pour toute agression de pompiers","Justice, 2026","g");
 SETX("dupontaignan",{docs:Object.assign({},EXTRA.dupontaignan.docs,{d:"27 déc. 2026"})});
 })();
+
+/* ===== Kazib : 17 sujets restants. Rien dans les premières mesures 2026 → programme de 2022 (« Un programme révolutionnaire », 68 pages, lien donné sur anasse2027.fr/programme), lu le 27 déc. 2026 : sommaire, p. 14, 16-17, 19, 23-32, 35-36, 43, 50-54, 58-60, 62-63. ===== */
+(()=>{SRC.rp22="https://anasse2027.fr/programme/programme-2022.pdf";
+const S="« Un programme révolutionnaire », programme de 2022 (anasse2027.fr)";
+const P=(t,x,c,w)=>{POS[t].kazib=NBW([x,S,c,w||""])};
+const N="Aucune mesure : ni ses premières mesures de 2026 (six axes et dépliant), ni son programme de 2022 n'abordent ce sujet (relu le 27 déc. 2026)";
+P("impots","En 2022 : TVA supprimée ; impôt sur le revenu beaucoup plus progressif, jusqu'à 100 % sur les revenus du capital au-delà de 260 000 € ; impôt sur la fortune rétabli ; impôt sur les sociétés à 50 % au moins ; amendes plus lourdes contre la fraude fiscale","v","Moins d'impôts pour la plupart, beaucoup plus pour les plus riches");
+P("transports","En 2022 : transports gratuits partout ; développement « sans précédent » des transports collectifs, en expropriant les grands groupes de l'automobile et de la métallurgie","v","Gratuité pour tous et toutes");
+P("justice","En 2022 : juges élus au suffrage direct ; procès avec jurés populaires généralisés ; magistrat·es payé·es au salaire médian","n","Change qui juge, sans dire comment l'indépendance serait garantie");
+P("famille","En 2022 : PMA et filiation garanties pour les personnes trans ; moyens « massifs » pour les structures d'accueil des jeunes LGBTI victimes de violences dans leur famille ; allocation d'autonomie pour tous les jeunes dès 16 ans","v","Plus de droits et de protection");
+P("agri","En 2022 : aides et crédits à taux zéro réservés en priorité aux petits producteurs et aux éleveurs, plutôt qu'aux grands groupes ; grande distribution expropriée","v","Pour les petites exploitations");
+P("tpe","En 2022 : crédits à taux zéro pour les petits producteurs, artisans et commerçants menacés de faillite, par un monopole public du crédit ; les aides publiques leur iraient en priorité","v","Plus de crédit pour les petites entreprises");
+P("numerique","En 2022 : accès au téléphone et à internet gratuit","v","Gratuité");
+P("outremer","En 2022 : droit à l'autodétermination et à l'indépendance pour la Guadeloupe, la Kanaky-Nouvelle-Calédonie, la Guyane, La Réunion, la Martinique et la Polynésie, avec des réparations ; en 2026 : « libération de la Kanaky »","n","");
+P("territoires","En 2022 : droit à l'autodétermination, y compris à la séparation, pour le Pays basque nord, la Bretagne et la Corse","n","");
+P("europe","En 2022 : « ni Frexit ni Europe du capital » ; ni sortie de l'Union ni défense de l'Union actuelle, mais des « États-Unis socialistes d'Europe » dirigés par des gouvernements ouvriers","n","");
+P("handicap","Aucune mesure propre au handicap ; seulement la hausse de toutes les allocations et des minima sociaux (2026 et 2022)","g");
+P("sport",N,"g");P("culture",N,"g");P("pompiers",N,"g");P("mer",N,"g");P("animaux",N,"g");P("commerce",N,"g");
+const d=EXTRA.kazib.docs;SETX("kazib",{docs:Object.assign({},d,{d:"27 déc. 2026",t:"Premières mesures en six axes sur son site et dans un dépliant de 4 pages ; le programme 2027 est « en cours d'élaboration ». Pour les sujets absents, nous reprenons le programme de 2022 que son site met en lien, et la fiche le signale.",u:d.u.concat([["Le programme de 2022 (anasse2027.fr)",SRC.rp22]])}),old:{y:"2022",t:"Anasse Kazib n'a pas encore publié de programme pour 2027. Les positions de cette page viennent de ses premières mesures de 2026 (six axes et dépliant) et, pour les sujets qui n'y figurent pas, du programme de 2022 de Révolution permanente, signalé comme tel."}});
+})();
+FX("kazib","src",s=>(s||[]).concat([["Programme de 2022 (anasse2027.fr)",SRC.rp22]]));
+
+/* ===== Egger : 22 sujets restants, relus dans le programme de 28 pages (13 thèmes, p. 11 à 26) le 27 déc. 2026 ===== */
+(()=>{const S="Programme de Solution démocratique, nov. 2026";
+const P=(t,x,c,w)=>{POS[t].egger=NBW([x,S,c,w||""])};
+const N="Aucune mesure : son programme (13 thèmes, 28 pages) n'aborde pas ce sujet (relu le 27 déc. 2026)";
+const E="Aucune mesure : le chapitre « Économie et budget » ne dit que comment voter le budget (référendum chaque année, aucun déficit sans l'accord des électeurs, budget proposé par les citoyen·nes) (relu le 27 déc. 2026)";
+P("salaires",E,"g");P("impots",E,"g");P("travail",E,"g");
+P("tpe","Protéger celles et ceux qui travaillent, entreprennent ou investissent, quelle que soit la taille de leur investissement, contre les changements soudains de la loi et les excès de bureaucratie ; rien de plus précis","n");
+P("groupes","Même règle pour toutes les entreprises : les protéger des changements soudains de la loi et des excès de bureaucratie ; rien de plus précis","n");
+P("commerce","Pas de mesure propre au commerce ; tout traité qui engage durablement la France, commercial ou non, ne serait ratifié qu'avec l'accord des électeurs","g");
+P("pompiers","Pas de mesure sur les secours ; en cas de crise, les décisions d'urgence seraient validées par le Parlement puis par un vote citoyen rapide, et la population « préparée aux crises »","g");
+P("santenv","Pas de mesure précise : un bilan des politiques de protection de l'environnement (efficacité, qui en paie le coût) et les principales politiques soumises à référendum","g");
+P("jeunesse","Pas de mesure pour les jeunes ; pour l'enseignement supérieur, une commission de spécialistes étudierait les modèles étrangers « les plus performants et les plus inclusifs »","g");
+P("famille","Pas de mesure pour les familles ; des études puis des consultations sur l'avenir démographique (vieillissement, faible natalité)","g");
+["handicap","sport","culture","egalite","discrim","laicite","logement","transports","agri","mer","animaux","numerique"].forEach(t=>P(t,N,"g"));
+SETX("egger",{docs:Object.assign({},EXTRA.egger.docs,{d:"27 déc. 2026"})});
+})();
+
+/* ===== Asselineau : 10 sujets restants, relus dans le programme présidentiel de 2022 (27 engagements, upr.fr) le 27 déc. 2026 ; source officielle pour l'Europe ; chiffrage reclassé (2022, sans chiffrage d'ensemble) ===== */
+(()=>{const S="Programme présidentiel de 2022, upr.fr (programme 2027 en cours d'élaboration)";
+const P=(t,x,c,w)=>{POS[t].asselineau=NBW([x,S,c,w||""])};
+P("travail","Un million d'emplois promis en trois ans grâce à la sortie de l'euro et à la baisse des cotisations des PME ; allocations chômage supprimées après deux refus d'offres d'embauche ; emplois aidés réduits ; plus de participation des salarié·es au capital, reprises d'usines par des coopératives","o","Plus d'emplois annoncés, mais des chômeur·ses sanctionné·es");
+P("tpe","Cotisations patronales des PME (moins de 50 M€ de chiffre d'affaires) baissées de 50 % ; normes simplifiées ; 5 % de cotisations en moins pour les entreprises qui respectent l'égalité salariale","v","Moins de charges pour les petites entreprises");
+P("commerce","Contrôle des changes, des capitaux et des marchandises ; négociations de type TAFTA arrêtées et CETA dénoncé ; retour au franc pour rééquilibrer la balance commerciale en trois ans","n");
+P("territoires","Conseils régionaux supprimés et conseillers départementaux divisés par deux ; dotations des communes de moins de 5 000 habitants remontées au niveau de 2014 ; fusions de communes soumises à référendum ; obligations de service public renforcées dans les zones rurales","v","Plus de moyens pour les petites communes");
+P("santenv","Pesticides dangereux pour la santé et la biodiversité interdits, dont le glyphosate ; règles plus strictes pour la restauration rapide et la qualité de ses produits ; moratoire de 5 ans sur les nouvelles zones commerciales en périphérie des villes de moins de 30 000 habitants","v","Moins de pesticides");
+P("sport","Cours de sport pour enfants et ados dans les installations des écoles, en dehors des heures de classe ; part des clubs détenue par des actionnaires étrangers limitée","v","Sport plus accessible aux jeunes");
+P("egalite","5 % de cotisations en moins pour les entreprises qui respectent l'égalité salariale femmes-hommes ; toutes les plaintes pour violences traitées, éloignement du conjoint violent et bracelets anti-rapprochement appliqués","v","Contre les inégalités et les violences");
+P("discrim","Aucune mesure contre les discriminations ; fin des subventions publiques aux groupes jugés « communautaristes, racialistes, sexistes ou séparatistes » ; naturalisation réservée à qui montre une « claire volonté d'assimilation »","o","Moins d'aides à certaines associations");
+P("pompiers","Aucune mesure : son programme de 2022 (27 engagements) n'aborde pas ce sujet (relu le 27 déc. 2026)","g");
+P("mer","Aucune mesure sur la pêche ou le littoral ; seule la « défense maritime » est citée parmi les priorités de l'armée (relu le 27 déc. 2026)","g");
+P("europe","Dénoncer les traités européens, sortir de l'Union européenne et de l'euro, et de l'OTAN (« Frexit »)","n");
+SETX("asselineau",{ch:["partiel","Programme de 2022 : plus de 27 Md€ d'économies par an annoncées, dont 12 Md€ de contribution à l'Union européenne ; pas de chiffrage d'ensemble.",EXTRA.asselineau.ch[2]],docs:Object.assign({},EXTRA.asselineau.docs,{d:"27 déc. 2026"})});
+})();
+
+/* ===== Lassalle et Markovic : transports, relus le 27 déc. 2026 ===== */
+POS.transports.lassalle=NBW(["Transports publics gratuits ou à tarif préférentiel pour les jeunes ; transports maintenus ou créés dans les campagnes pour les désenclaver ; autoroutes renationalisées ; TVA sur les carburants baissée de 20 % à 5,5 % ; équipements urbains adaptés aux personnes à mobilité réduite","Propositions pour la France, programme de 2022 (resistons-france.fr)","v","Moins cher, surtout pour les jeunes et les campagnes"]);
+POS.transports.markovic=NBW(["Passages pour la faune sur les routes et les voies ferrées (écoponts) ; recherche et équipements contre les collisions entre animaux et véhicules, ralentisseurs sur les zones à risque ; l'avenir des voitures thermiques tranché par un grand débat national puis un référendum","Programme national du Parti animaliste (2022) et communiqué de candidature (2 oct. 2026), parti-animaliste.fr","n",""]);
