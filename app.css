@@ -510,10 +510,10 @@ header.hd .tri i:nth-child(3){background:#c8102e}
 .dbox{--dc:var(--g);border:2px solid var(--dc);background:var(--bg);padding:10px 12px 11px;margin:10px 0 12px}
 .d-r{--dc:var(--r)}.d-o{--dc:var(--o)}.d-v{--dc:var(--v)}.d-x{--dc:var(--line);border-style:dashed}
 .dbox-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.dbox .mari{width:30px;height:30px;flex:none;color:var(--dc)}
+.dbox .mari{width:36px;height:36px;flex:none;color:var(--bleu)}
 .d-x .mari{color:var(--mut)}
 .dbox-t{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.1;flex:1}
-.dbox.big .dbox-t{font-size:24px}.dbox.big .mari{width:36px;height:36px}
+.dbox.big .dbox-t{font-size:24px}.dbox.big .mari{width:44px;height:44px}
 .dbox-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
 .dbox-s span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:4px 3px;font-size:12.5px;line-height:1.15;background:var(--plane);color:var(--mut)}
 .dbox-s span.on{background:var(--dc);color:var(--bg);font-weight:700}
