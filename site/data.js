@@ -4183,3 +4183,20 @@ up("outremer",POS.outremer.melenchon[0]+" ; canalisations rénovées en priorit�
 const c=TH.clim.d.melenchon;if(c){c.d.eau[2]+=" ; sortie planifiée des pesticides et engrais de synthèse, plan national pour désimperméabiliser les sols et restaurer haies et zones humides (plan eau)";c.u=(c.u||[]).concat([["Plan thématique eau",U]])}
 FX("melenchon","docs",x=>x?Object.assign({},x,{t:x.t.replace("les plans santé et pauvreté ont été lus en entier les 26 et 27 déc. 2026, les 11 autres restent à lire.","les plans santé, pauvreté et eau ont été lus en entier les 26 et 27 déc. 2026, les 10 autres restent à lire."),u:(x.u||[]).concat([["Plan thématique eau",U]])}):x);
 })();
+
+/* ===== Mélenchon : plans thématiques ruralités, handicap et enfance (2026), lus en entier le 27 déc. 2026 ; notes inchangées ===== */
+(()=>{const UR="https://melenchon2027.fr/programme/plans-thematiques/ruralite/",UH="https://melenchon2027.fr/programme/plans-thematiques/handicap/",UE="https://melenchon2027.fr/plans-thematiques/enfance/";
+Object.assign(SRC,{lfiPlanRuralite:UR,lfiPlanHandicap:UH,lfiPlanEnfance:UE});
+const add=(t,txt,src,key)=>{const p=POS[t]&&POS[t].melenchon;if(!p)return;if(key&&p[0].includes(key))return;POS[t].melenchon=NBW([p[0]+" ; "+txt,p[1].includes(src)?p[1]:p[1]+" ; "+src,p[2],p[3]||""])};
+const R="plan thématique ruralités, 2026",H="plan thématique handicap, 2026",E="plan thématique enfance, 2026";
+add("territoires","fusions forcées de communes refusées ; dotation des communes rééquilibrée et indexée sur l'inflation ; fonds de soutien aux communes rurales ; ingénierie publique gratuite pour les petites communes ; statut de l'élu·e renforcé",R,"fusions forcées");
+add("egalite","parité imposée dans les exécutifs municipaux et intercommunaux, maire et premier·e adjoint·e compris",R,"exécutifs municipaux");
+add("education","écoles rurales à 15 minutes de transport au plus, classes uniques maintenues, transports scolaires gratuits",R,"classes uniques");
+add("numerique","fibre et réseau mobile de qualité partout, sous contrôle public ; guichets et formulaires papier maintenus à côté des démarches en ligne",R,"formulaires papier");
+add("travail","garantie d'emploi : tout·e chômeur·se de longue durée peut être embauché·e au moins au Smic dans un secteur utile",R,"garantie d'emploi");
+add("handicap","pensions d'invalidité aussi au niveau du Smic ; prestation de compensation financée en totalité, y compris après 60 ans ; droit opposable en cas de refus de la MDPH et droits maintenus à vie pour un handicap irréversible ; statut d'aidant·e familial·e rémunéré ; classes ULIS de 10 élèves au plus ; refus de soins liés au handicap sanctionnés",H,"aidant");
+add("justice","justice des mineur·es ramenée aux principes de l'ordonnance de 1945 (l'éducatif d'abord) ; plus de nouveaux centres éducatifs fermés ; 10 000 agent·es de la Protection judiciaire de la jeunesse sur 5 ans et 235 juges des enfants de plus",E,"ordonnance de 1945");
+add("famille","loi de programmation contre les violences faites aux enfants, fondée sur les préconisations de la Ciivise ; ordonnance de protection de l'enfant ; aide sociale à l'enfance réorganisée en service public national ; allocation de soutien familial revalorisée ; pensions alimentaires défiscalisées jusqu'aux 25 ans de l'enfant ; plus d'aides publiques aux crèches privées lucratives ; « autorité parentale » remplacée par « responsabilité parentale »",E,"Ciivise");
+add("immigration","présomption de minorité et fin des tests osseux pour les mineur·es étranger·es isolé·es",E,"tests osseux");
+FX("melenchon","docs",x=>x?Object.assign({},x,{t:x.t.replace("les plans santé, pauvreté et eau ont été lus en entier les 26 et 27 déc. 2026, les 10 autres restent à lire.","les plans santé, pauvreté, eau, ruralités, handicap et enfance ont été lus en entier les 26 et 27 déc. 2026, les 7 autres restent à lire."),u:(x.u||[]).concat([["Plan thématique ruralités",UR],["Plan thématique handicap",UH],["Plan thématique enfance",UE]])}):x);
+})();
