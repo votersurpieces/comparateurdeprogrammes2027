@@ -4525,3 +4525,24 @@ P("santenv","Plan contre la pollution des mers : 30 % d'aires marines protégée
 P("pompiers","Pas de mesure sur les moyens des secours ; seulement des peines planchers pour toute agression de pompiers","Justice, 2026","g");
 SETX("dupontaignan",{docs:Object.assign({},EXTRA.dupontaignan.docs,{d:"27 déc. 2026"})});
 })();
+
+/* ===== Kazib : 17 sujets restants. Rien dans les premières mesures 2026 → programme de 2022 (« Un programme révolutionnaire », 68 pages, lien donné sur anasse2027.fr/programme), lu le 27 déc. 2026 : sommaire, p. 14, 16-17, 19, 23-32, 35-36, 43, 50-54, 58-60, 62-63. ===== */
+(()=>{SRC.rp22="https://anasse2027.fr/programme/programme-2022.pdf";
+const S="« Un programme révolutionnaire », programme de 2022 (anasse2027.fr)";
+const P=(t,x,c,w)=>{POS[t].kazib=NBW([x,S,c,w||""])};
+const N="Aucune mesure : ni ses premières mesures de 2026 (six axes et dépliant), ni son programme de 2022 n'abordent ce sujet (relu le 27 déc. 2026)";
+P("impots","En 2022 : TVA supprimée ; impôt sur le revenu beaucoup plus progressif, jusqu'à 100 % sur les revenus du capital au-delà de 260 000 € ; impôt sur la fortune rétabli ; impôt sur les sociétés à 50 % au moins ; amendes plus lourdes contre la fraude fiscale","v","Moins d'impôts pour la plupart, beaucoup plus pour les plus riches");
+P("transports","En 2022 : transports gratuits partout ; développement « sans précédent » des transports collectifs, en expropriant les grands groupes de l'automobile et de la métallurgie","v","Gratuité pour tous et toutes");
+P("justice","En 2022 : juges élus au suffrage direct ; procès avec jurés populaires généralisés ; magistrat·es payé·es au salaire médian","n","Change qui juge, sans dire comment l'indépendance serait garantie");
+P("famille","En 2022 : PMA et filiation garanties pour les personnes trans ; moyens « massifs » pour les structures d'accueil des jeunes LGBTI victimes de violences dans leur famille ; allocation d'autonomie pour tous les jeunes dès 16 ans","v","Plus de droits et de protection");
+P("agri","En 2022 : aides et crédits à taux zéro réservés en priorité aux petits producteurs et aux éleveurs, plutôt qu'aux grands groupes ; grande distribution expropriée","v","Pour les petites exploitations");
+P("tpe","En 2022 : crédits à taux zéro pour les petits producteurs, artisans et commerçants menacés de faillite, par un monopole public du crédit ; les aides publiques leur iraient en priorité","v","Plus de crédit pour les petites entreprises");
+P("numerique","En 2022 : accès au téléphone et à internet gratuit","v","Gratuité");
+P("outremer","En 2022 : droit à l'autodétermination et à l'indépendance pour la Guadeloupe, la Kanaky-Nouvelle-Calédonie, la Guyane, La Réunion, la Martinique et la Polynésie, avec des réparations ; en 2026 : « libération de la Kanaky »","n","");
+P("territoires","En 2022 : droit à l'autodétermination, y compris à la séparation, pour le Pays basque nord, la Bretagne et la Corse","n","");
+P("europe","En 2022 : « ni Frexit ni Europe du capital » ; ni sortie de l'Union ni défense de l'Union actuelle, mais des « États-Unis socialistes d'Europe » dirigés par des gouvernements ouvriers","n","");
+P("handicap","Aucune mesure propre au handicap ; seulement la hausse de toutes les allocations et des minima sociaux (2026 et 2022)","g");
+P("sport",N,"g");P("culture",N,"g");P("pompiers",N,"g");P("mer",N,"g");P("animaux",N,"g");P("commerce",N,"g");
+const d=EXTRA.kazib.docs;SETX("kazib",{docs:Object.assign({},d,{d:"27 déc. 2026",t:"Premières mesures en six axes sur son site et dans un dépliant de 4 pages ; le programme 2027 est « en cours d'élaboration ». Pour les sujets absents, nous reprenons le programme de 2022 que son site met en lien, et la fiche le signale.",u:d.u.concat([["Le programme de 2022 (anasse2027.fr)",SRC.rp22]])}),old:{y:"2022",t:"Anasse Kazib n'a pas encore publié de programme pour 2027. Les positions de cette page viennent de ses premières mesures de 2026 (six axes et dépliant) et, pour les sujets qui n'y figurent pas, du programme de 2022 de Révolution permanente, signalé comme tel."}});
+})();
+FX("kazib","src",s=>(s||[]).concat([["Programme de 2022 (anasse2027.fr)",SRC.rp22]]));
