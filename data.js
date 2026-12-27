@@ -4161,3 +4161,15 @@ const p=POS.sante.melenchon;POS.sante.melenchon=NBW(["« 100 % Sécu » : compl�
 if(DEV.melenchon&&DEV.melenchon.l&&DEV.melenchon.l.soi)DEV.melenchon.l.soi[1]+=" ; cannabis légalisé sous monopole d'État (plan santé)";
 FX("melenchon","docs",d=>d?Object.assign({},d,{d:"26 déc. 2026",t:d.t+" Ses 13 plans thématiques complètent ce programme : le plan santé a été lu en entier le 26 déc. 2026, les 12 autres restent à lire.",u:(d.u||[]).concat([["Plan thématique santé",U]])}):d);
 })();
+
+/* ===== Mélenchon : plan thématique pauvreté (nov. 2026), lu en entier le 27 déc. 2026 ; notes inchangées ===== */
+(()=>{const U="https://melenchon2027.fr/plans-thematiques/pauvrete/";SRC.lfiPlanPauvrete=U;const S="L'Avenir en commun et plan thématique pauvreté, nov. 2026";
+const up=(t,txt)=>{const p=POS[t]&&POS[t].melenchon;if(p)POS[t].melenchon=NBW([txt,S,p[2],p[3]||""])};
+up("salaires","Smic à 1 700 € net dès l'élection, minima sociaux relevés ; salaires indexés sur l'inflation, privé et public ; garantie d'autonomie au seuil de pauvreté (1 337 € par mois pour une personne seule) pour toute personne résidant en France, en commençant par les moins de 25 ans, versée automatiquement et sans contrepartie ; minimum vieillesse porté au seuil de pauvreté");
+up("logement","Zéro sans-abri à la fin du quinquennat, avec le « logement d'abord » ; 200 000 logements publics par an ; loyers gelés puis encadrés partout ; aucune expulsion sans relogement et loi Kasbarian abrogée ; garantie universelle des loyers ; meublés touristiques limités à 60 jours par an ; coupures d'énergie interdites toute l'année");
+up("services","Services publics à 15-30 minutes de chaque domicile, avec des guichets physiques rouverts ; moratoire sur les fermetures d'écoles, de maternités, de postes et de gares ; prestations sociales versées automatiquement ; EDF-Engie, SNCF et autoroutes de retour dans le public");
+const d=TH.pa.d.melenchon;if(d){d.d.med[2]+=" ; coupures d'énergie interdites, frais bancaires plafonnés, carburant plafonné à 1,70 € le litre (plan pauvreté)";d.d.ret[2]+=" ; minimum vieillesse porté au seuil de pauvreté";d.u=(d.u||[]).concat([["Plan thématique pauvreté",U]])}
+if(DEV.melenchon&&DEV.melenchon.f&&DEV.melenchon.f.prot)DEV.melenchon.f.prot[1]+=" ; garantie d'autonomie au seuil de pauvreté, versée automatiquement (plan pauvreté)";
+if(DEMO.melenchon)DEMO.melenchon.why+=" Le plan pauvreté prévoit un « état d'urgence sociale » : en cas de crise, le gouvernement pourrait bloquer des prix et des loyers ou geler des remboursements de crédits par une procédure accélérée, pour une durée limitée, ses mesures devant être ratifiées par le Parlement.";
+FX("melenchon","docs",x=>x?Object.assign({},x,{d:"27 déc. 2026",t:x.t.replace("le plan santé a été lu en entier le 26 déc. 2026, les 12 autres restent à lire.","les plans santé et pauvreté ont été lus en entier les 26 et 27 déc. 2026, les 11 autres restent à lire."),u:(x.u||[]).concat([["Plan thématique pauvreté",U]])}):x);
+})();
