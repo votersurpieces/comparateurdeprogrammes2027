@@ -455,7 +455,7 @@ const PRGS={
   title:'Le programme LFI en détail',lead:`${T.length} thèmes, ${ALL.length} mesures clés tirées de « L'Avenir en commun » (6 nov. 2026), chacune reliée à son chapitre.`,
   back:'Fiche de Jean-Luc Mélenchon',ph:'Chercher : retraite, loyer, médecin…',avec:"L'Avenir en commun",calcLead:'Les cas où le programme LFI donne un montant, comparés aux montants en vigueur.'},
  ne:{cid:'lisnard',base:'ne',T:NE.T,ALL:NE.ALL,PROF:NE.PROF,PBY:NE.PBY,TBY:NE.TBY,PNOTE:NE.PNOTE,CALC:NE.CALC,key:'ncalc',sUrl:c=>NE.S[c][1],sLab:c=>NE.S[c][0],sName:c=>NE.S[c][2],
-  title:'Le programme de David Lisnard en détail',lead:`${NE.T.length} thèmes, ${NE.ALL.length} mesures clés tirées du programme de Nouvelle Énergie, de ses discours et de la foire aux questions de son site (nov. 2026), chacune reliée à sa source.`,
+  title:'Le programme de David Lisnard en détail',lead:`${NE.T.length} thèmes, ${NE.ALL.length} mesures clés tirées des documents publiés sur le site de Nouvelle Énergie (programme, carnets, Livre noir de la bureaucratie, questions-réponses) et de ses discours, relues le 28 déc. 2026, chacune reliée à sa source.`,
   back:'Fiche de David Lisnard',ph:'Chercher : retraite, impôt, école…',avec:'le programme Lisnard',calcLead:'Les cas où le programme de David Lisnard donne un montant ou un pourcentage, comparés aux montants en vigueur.'}
 };
 const pTag=(P,g)=>g.map(c=>`<a class="t2" href="#${P.base}-p-${P.PBY[c][1]}">${esc(P.PBY[c][2])}</a>`).join('');

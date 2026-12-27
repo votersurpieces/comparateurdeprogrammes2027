@@ -4616,3 +4616,86 @@ const L="Textes de campagne, npa-revolutionnaires.org (juin-nov. 2026)";
 ["culture","numerique","mer","sport","famille","animaux"].forEach(t=>{const o=POS[t].labib;if(o&&!o[1])POS[t].labib=NBW([o[0],L,o[2],o[3]])});
 for(const t of Object.keys(POS)){const o=POS[t].riner;if(o&&!o[1]&&o[2]==="g")POS[t].riner=NBW([o[0],"Site de campagne, riner2027.fr",o[2],o[3]])}
 })();
+
+/* ===== Lisnard : sources officielles à la place de votons-2027.fr (tout relu sur unenouvelleenergie.fr le 28 déc. 2026 :
+   trois axes, cinq pages thématiques, carnets santé et agriculture, Livre noir de la bureaucratie, questions-réponses).
+   Retiré car introuvable sur son site : gouvernement de 12 ministres, loi d'habilitation dans les 30 premiers jours,
+   DRH de l'État, fin des charges patronales pour l'emploi à domicile au Smic.
+   Le PDF du discours de Saint-Raphaël ne répond plus (accès refusé) : lien vers la vidéo de sa chaîne officielle. ===== */
+(()=>{const oldStR=SRC.neStR;
+Object.assign(SRC,{
+ neEduP:"https://www.unenouvelleenergie.fr/notre-programme/education/",
+ neSecP:"https://www.unenouvelleenergie.fr/notre-programme/securite/",
+ neSanP:"https://www.unenouvelleenergie.fr/notre-programme/sante/",
+ neAgrP:"https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
+ neImmP:"https://www.unenouvelleenergie.fr/notre-programme/immigration/",
+ neCSan:"https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/05/Livret-Sante-Nouvelle-Energie.pdf",
+ neCAgr:"https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/AGRICULTURE.pdf",
+ neNoir:"https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf",
+ neBur:"https://www.unenouvelleenergie.fr/david-lisnard-devoile-son-plan-pour-en-finir-avec-la-bureaucratie/",
+ neAgen:"https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-des-normes-et-des-agences-de-l-etat/",
+ neStR:"https://www.youtube.com/watch?v=f3-ZBwDk9a8"
+});
+const sp=x=>x.replace(/[\u00a0\u202f]/g,' ');
+const gq=x=>typeof x==='string'?x.replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»'):x;
+const fin=a=>NBW(a).map(gq);
+const LN="Livre noir de la bureaucratie (Nouvelle Énergie, 2026)",AX1="axe « Être maître de notre destin »",AX2="axe « Réussir une nouvelle ambition française »",AX3="axe « Générer un renouveau civique »",
+ Q="Questions-réponses du site de Nouvelle Énergie, nov. 2026",SR="Discours de Saint-Raphaël, 3 juill. 2026",
+ VIDE="trois axes, cinq pages thématiques, carnets santé et agriculture, Livre noir de la bureaucratie, relus le 28 déc. 2026",
+ PRG="Site de Nouvelle Énergie, « Notre programme » et documents liés";
+const S=(t,src,rep,c)=>{const o=POS[t].lisnard;let x=sp(o[0]);for(const [a,b] of rep||[]){if(!x.includes(a)){console.warn("Lisnard "+t+" : texte introuvable",a);continue}x=x.replace(a,b)}POS[t].lisnard=fin([x,src,c||o[2],sp(o[3]||"")])};
+S("institutions",SR+" ; programme de Nouvelle Énergie, "+AX1+" et page « Immigration » ; "+Q,
+ [["un gouvernement de 12 ministres ; une loi pour réformer l'État par ordonnances, déposée dans les 30 premiers jours ; des directeurs d'administration révocables",
+   "la moitié des agences et opérateurs de l'État supprimée par ordonnances ; des directeurs d'administration centrale recrutés sur contrats d'objectifs, et un « spoil system » pour la haute administration"]]);
+S("impots",Q+" ; programme, "+AX2+" ; "+LN,[["(10 nov. 2026) ;","(10 nov. 2026), le Livre noir parlant de remplacer l'IFI par un impôt foncier sur la valeur réelle des biens ;"]]);
+S("travail","Programme de Nouvelle Énergie, "+AX2+" ; "+LN+" ; "+Q);
+S("services","BFMTV et Le Figaro, 22 nov. 2026, via le site de Nouvelle Énergie ; programme, "+AX1+" ; "+LN);
+S("sante","Page « Santé » et carnet santé de Nouvelle Énergie (mai 2026) ; discours de La Gagne, 29 août 2026");
+S("pompiers",LN);
+S("handicap",LN+" ; "+SR);
+S("santenv",LN+" ; carnet agriculture et "+AX3+" ; Assemblée nationale (distances actuelles) ; Pleinchamp (loi Duplomb)");
+S("climat","Programme de Nouvelle Énergie, "+AX3+" ; "+LN);
+S("education","Page « Éducation » et "+AX3+" du programme de Nouvelle Énergie ; "+LN);
+S("jeunesse",LN+" ; programme de Nouvelle Énergie, "+AX3+" et page « Sécurité »");
+S("sport",LN+" ; carnet santé de Nouvelle Énergie (mai 2026)");
+S("culture","Programme de Nouvelle Énergie, "+AX3);
+S("famille","Programme de Nouvelle Énergie, "+AX2+" et page « Éducation » ; "+LN+" ; "+SR);
+S("justice","Programme de Nouvelle Énergie, "+AX2+" et page « Sécurité » ; "+SR+" ; "+Q,[["« vraie perpétuité »","perpétuité réelle"]]);
+POS.egalite.lisnard=fin(["Aucune mesure sur l'égalité femmes-hommes dans son programme ("+VIDE+")",PRG,"g",""]);
+POS.mer.lisnard=fin(["Aucune mesure sur la pêche ou la mer : le programme ne cite la mer que comme un lieu où stocker du carbone ("+VIDE+")",PRG,"g",""]);
+S("discrim","Pages « Immigration » et « Sécurité » du programme de Nouvelle Énergie ; "+LN,[["limitée aux soins vitaux","limitée aux soins vitaux, aux maladies transmissibles et à la grossesse"]]);
+S("securite","Programme de Nouvelle Énergie, page « Sécurité » et "+AX2);
+S("logement",SR+" ; "+LN+" ; programme, "+AX2);
+S("transports","Programme de Nouvelle Énergie, "+AX2+" ; "+Q);
+S("outremer","Programme de Nouvelle Énergie, page « Sécurité »");
+POS.animaux.lisnard=fin(["Demander que le sexage des œufs, qui évite d'éliminer les poussins mâles, devienne obligatoire dans toute l'Union européenne ; faute d'accord sous deux ans, suspendre l'obligation française, et faire de même pour toutes les règles françaises de bien-être animal qui n'ont pas d'équivalent aux frontières",LN,POS.animaux.lisnard[2],sp(POS.animaux.lisnard[3]||"")]);
+S("numerique",LN+" ; programme, "+AX2);
+S("tpe",LN+" ; "+Q+" (successions) ; discours de Benfeld, 25 sept. 2026",[["plus de charges patronales pour l'emploi à domicile payé au Smic ; ",""]]);
+S("groupes","Programme de Nouvelle Énergie, "+AX2+" ; "+LN);
+S("commerce","Page « Agriculture » et carnet agriculture de Nouvelle Énergie (2026) ; "+LN);
+S("immigration","Programme de Nouvelle Énergie, page « Immigration » et "+AX2);
+S("europe","Programme de Nouvelle Énergie, "+AX1+" ; page « Agriculture » et carnet agriculture");
+const left=THEMES.filter(t=>POS[t.id].lisnard&&/votons/.test(POS[t.id].lisnard[1])).map(t=>t.id);if(left.length)console.warn("Lisnard : votons encore cité",left);
+/* fiche, profil, démocratie, thermomètres, fiches pratiques */
+const c=CANDS.find(x=>x.id==="lisnard");
+const rep=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=rep(o[i]);return o}if(o&&typeof o==='object'){for(const k of Object.keys(o))o[k]=rep(o[k]);return o}return o===oldStR?SRC.neStR:o};
+[c,EXTRA.lisnard,PROFILS.lisnard,DEMO.lisnard,TH.sante.d.lisnard,TH.pa.d.lisnard,TH.sp.d.lisnard,TH.clim.d.lisnard].forEach(rep);
+c.src=c.src.filter(s=>!/votons/.test(s[1])).map(s=>/Saint-Raphaël/.test(s[0])?[s[0].replace("(PDF)","(vidéo)"),s[1]]:s);
+c.src.splice(1,0,["Livre noir de la bureaucratie (PDF)",SRC.neNoir],["Carnet santé (PDF)",SRC.neCSan],["Carnet agriculture (PDF)",SRC.neCAgr]);
+PROFILS.lisnard.u=SRC.neImmP;
+DEMO.lisnard.u=DEMO.lisnard.u.map(s=>/votons/.test(s[1])?["Programme, page Immigration (Nouvelle Énergie)",SRC.neImmP]:/Saint-Raphaël/.test(s[0])?[s[0]+" (vidéo)",s[1]]:s);
+{const r=DEMOP.who.find(r=>sp(r[0])==="Le pouvoir du Parlement");const e=r&&r[1].find(x=>x[0]==="lisnard");if(e)e[1]=gq(NB12("réformer l'État par ordonnances, dont la suppression de la moitié des agences et opérateurs publics"));else console.warn("DEMOP Lisnard introuvable")}
+TH.sante.d.lisnard.u=[["Page « Santé » du programme",SRC.neSanP],["Carnet santé (PDF)",SRC.neCSan],["Sécurité sociale (questions-réponses)",SRC.neSecu]];
+TH.clim.d.lisnard.u=[["Programme, axe « Générer un renouveau civique »",SRC.neAxe3],["Livre noir de la bureaucratie (PDF)",SRC.neNoir],["Carnet agriculture (PDF)",SRC.neCAgr]];
+{const f=FICHES.find(x=>x.id==="ecole");if(f)f.kidSrc=[["Programme, page Éducation (Nouvelle Énergie)",SRC.neEduP],["Livre noir de la bureaucratie (PDF)",SRC.neNoir]]}
+SETX("lisnard",{prog:Object.assign({},EXTRA.lisnard.prog,{t:gq("Pas encore de programme officiel : au 28 décembre 2026, son site de campagne lisnard2027.fr indique qu'il « ouvre prochainement ». En attendant : sur le site de Nouvelle Énergie, trois textes d'orientation, cinq pages thématiques, deux carnets (santé, agriculture), le « Livre noir de la bureaucratie » et des questions-réponses, plus ses discours")}),
+ docs:{d:"28 déc. 2026",t:gq(NB12("Trois textes d'orientation et cinq pages thématiques (éducation, sécurité, santé, agriculture, immigration), deux carnets (santé, agriculture), un « Livre noir de la bureaucratie » de 24 pages et des questions-réponses. Rien sur les droits des femmes ni sur la mer. Le PDF de son discours de Saint-Raphaël n'est plus accessible : nous renvoyons à la vidéo. Son programme officiel n'est pas encore présenté.")),
+  u:[["Notre programme",SRC.nePrg],["Livre noir (PDF)",SRC.neNoir],["Carnet santé (PDF)",SRC.neCSan],["Carnet agriculture (PDF)",SRC.neCAgr],["Est-il chiffré ?",SRC.neFAQchif]]}});
+})();
+
+/* ===== Philippe (groupes, commerce) et Arthaud (logement) : relus sur les sites officiels le 28 déc. 2026, plus de renvoi à votons-2027.fr ===== */
+(()=>{const PE="Programme, page « Entreprises et industrie », edouardphilippe.fr (18 nov. 2026)";
+POS.groupes.philippe=NBW([POS.groupes.philippe[0],PE,POS.groupes.philippe[2],POS.groupes.philippe[3]||""]);
+POS.commerce.philippe=NBW(["Protéger le marché européen face à la Chine : dans les secteurs stratégiques, imposer aux entreprises chinoises des transferts de technologie, des quotas de production et des coentreprises ; un prix du carbone aux frontières européennes ; achever le marché unique européen et l'union des marchés de capitaux",PE,POS.commerce.philippe[2],POS.commerce.philippe[3]||""]);
+POS.logement.arthaud=NBW(["Pas de mesure sur le logement : son dépliant de campagne dénonce les « loyers exorbitants » sans rien proposer","Dépliant de campagne, 3 nov. 2026, nathalie-arthaud.info","g",POS.logement.arthaud[3]||""]);
+})();
