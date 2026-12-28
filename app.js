@@ -21,7 +21,7 @@ const RIGHTS=new Set(['institutions','justice','egalite','discrim','laicite','im
 const LVR={v:"Pour l'égalité des droits",o:'Effets mitigés',r:'Recul des droits'};
 const lvl=(c,tid)=>RIGHTS.has(tid)&&LVR[c]?LVR[c]:LVL[c];
 const PL={P:'Pour',C:'Contre',A:'Abst.',N:'Non votant'};
-let st={sort:'ordre',hide:false,col:true,lcalc:'smic',vals:{}};
+let st={sort:'ordre',hide:true,col:true,lcalc:'smic',vals:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('pa27b')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('pa27b',JSON.stringify(st))}catch(e){}};
 const ORD0=ORD.slice();
@@ -137,9 +137,10 @@ function clsBox(){return `<details class="panel clsbox"><summary><b>Comment nous
 function vHome(){
   const ob=(k,t)=>`<button type="button" data-ordre="${k}" aria-pressed="${ORDRE===k}"><b>${t}</b></button>`;
   const ret=CANDS.filter(c=>c.retire),nd=CANDS.filter(c=>c.nondecl&&!c.retire);
-  const head=`<div class="hero"><h1 class="hn"><b>${CANDS.length-ret.length-nd.length}</b> candidatures déclarées à la présidentielle 2027</h1><p class="hq">Dans quel ordre voulez-vous les voir ?</p></div>
+  const head=`<div class="hero"><h1 class="hn hn2"><b>${CANDS.length-ret.length-nd.length}</b> candidatures déclarées</h1><p class="hq hq2">Dans quel ordre les voir ?</p></div>
   <div class="ordb" role="group" aria-label="Ordre d'affichage des candidatures">${ob('alea','Tirage au sort')}${ob('gd','Gauche → droite')}${ob('dg','Droite → gauche')}${SBLACK?'':ob('sond','Sondages')}</div>
-  <p class="note hnote">Par défaut, l'ordre est tiré au sort à chaque visite : on lit davantage les premiers noms. <a href="#methode">Pourquoi</a></p>${ret.map(c=>`<p class="note hnote">${esc(c.nom)} ne se présente plus (${esc((c.flag||'').replace(/^./,x=>x.toLowerCase()))}). <a href="#c-${c.id}">Sa page reste consultable</a>.</p>`).join('')}${nd.map(c=>`<p class="note hnote">${esc(c.nom)} n'a pas encore déclaré sa candidature : elle n'est pas comptée. <a href="#c-${c.id}">Sa page est consultable</a>.</p>`).join('')}`;
+  <p class="note hnote">Par défaut, l'ordre est tiré au sort à chaque visite : on lit davantage les premiers noms. <a href="#methode">Pourquoi</a></p>`;
+  const notes=`${ret.map(c=>`<p class="note hnote">${esc(c.nom)} ne se présente plus (${esc((c.flag||'').replace(/^./,x=>x.toLowerCase()))}). <a href="#c-${c.id}">Sa page reste consultable</a>.</p>`).join('')}${nd.map(c=>`<p class="note hnote">${esc(c.nom)} n'a pas encore déclaré sa candidature : elle n'est pas comptée. <a href="#c-${c.id}">Sa page est consultable</a>.</p>`).join('')}`;
   const grid=cs=>`<div class="grid ${st.col?'':'nocol'}">${cs.map(card).join('')}</div>`;
   let body;
   if(ORDRE==='alea')body=grid(ORD);
@@ -150,7 +151,44 @@ function vHome(){
     body=gs.map(([k,lab])=>{const cs=ORD.filter(c=>grpOf(c)===k);return cs.length?`<div class="bh">${k!=='nc'?pspec(k):''}<span>${esc(lab)}</span></div>${grid(cs)}`:''}).join('')}
   const oth=OTHERS.length?`<h3>Autres candidatures annoncées</h3><div class="scroll"><table><thead><tr><th>Candidat</th><th>Mouvement</th><th>Bloc (ministère)</th><th>Programme</th></tr></thead><tbody>${OTHERS.map(o=>{const p=PROG[o[2]];return `<tr><td>${esc(o[0])}</td><td>${esc(o[1])}</td><td>${o[3]?esc(BLOCS[o[3]]):'—'}</td><td>${pill(p[0],p[1])}</td></tr>`}).join('')}</tbody></table></div>`:'';
   return head+(ORDRE==='sond'?sondBox():ORDRE==='alea'?'':clsBox())+body+`
-  ${oth}${OTHERS.length?`<p class="note">Ces candidatures n'ont pas encore leur page : <a href="https://votons-2027.fr/candidats">liste de votons-2027.fr</a>.</p>`:''}<p class="note">Il faudra 500 parrainages d'élus avant le 12 mars 2027 pour figurer sur la liste officielle. Pas encore candidats : François Hollande décidera fin janvier (<a href="${SRC.hollandeJanv}">LCP, 17 déc.</a>) ; Xavier Bertrand prépare une candidature indépendante sans l'avoir déclarée (<a href="${SRC.bertrandIndep}">Parlons politique</a>). Bernard Cazeneuve soutient Raphaël Glucksmann depuis le 18 décembre (<a href="${SRC.cazeneuveGlu}">LCP</a>). Autres sources : <a href="${SRC.liste}">liste LCP</a>, <a href="${SRC.progs}">état des programmes</a>, <a href="${SRC.blocsMI}">blocs du ministère</a>.</p>`;
+  ${notes}${oth}${OTHERS.length?`<p class="note">Ces candidatures n'ont pas encore leur page : <a href="https://votons-2027.fr/candidats">liste de votons-2027.fr</a>.</p>`:''}<p class="note">Il faudra 500 parrainages d'élus avant le 12 mars 2027 pour figurer sur la liste officielle. Pas encore candidats : François Hollande décidera fin janvier (<a href="${SRC.hollandeJanv}">LCP, 17 déc.</a>) ; Xavier Bertrand prépare une candidature indépendante sans l'avoir déclarée (<a href="${SRC.bertrandIndep}">Parlons politique</a>). Bernard Cazeneuve soutient Raphaël Glucksmann depuis le 18 décembre (<a href="${SRC.cazeneuveGlu}">LCP</a>). Autres sources : <a href="${SRC.liste}">liste LCP</a>, <a href="${SRC.progs}">état des programmes</a>, <a href="${SRC.blocsMI}">blocs du ministère</a>.</p>`;
+}
+
+/* ---------- v40 : accueil qui montre les résultats d'abord ; la démarche est dans « À propos » ---------- */
+const ACT=()=>ORD.filter(c=>!c.retire&&!c.nondecl);
+const VIDE=/^(Aucune mesure|Rien dans|Rien n|Pas de mesure(?! précise)|N'en parle)/i;
+const vide=x=>!x||x[2]==='x'||(x[2]==='g'&&VIDE.test(String(x[0]).trim()));
+const parle=tid=>ACT().filter(c=>!vide(POS[tid][c.id])).length;
+const IC=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICO={accueil:IC('<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/>'),
+ gens:IC('<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.2 2.5-5.8 5.5-5.8s5.5 2.6 5.5 5.8"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.3c2.7.3 4.6 2.6 4.6 5.7"/>'),
+ sujets:IC('<rect x="3.5" y="4" width="7.5" height="7" rx="1"/><rect x="13" y="4" width="7.5" height="7" rx="1"/><rect x="3.5" y="13" width="7.5" height="7" rx="1"/><rect x="13" y="13" width="7.5" height="7" rx="1"/>'),
+ toi:IC('<rect x="3" y="6.5" width="18" height="12.5" rx="2"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.8" r="1.3"/>'),
+ th:IC('<path d="M10 4.5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7.5"/>'),
+ vote:IC('<rect x="4" y="12" width="16" height="8" rx="1"/><path d="M8 12V4.5h8V12"/><path d="M10 8.3l1.5 1.5L14.3 7"/>'),
+ loupe:IC('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>')};
+const BBAR=[['accueil','accueil','Accueil'],['candidats','gens','Candidats'],['comparer','sujets','Sujets'],['effets','toi','Pour vous'],['comprendre','th','Thermo\u00admètres']];
+const TOP=['salaires','retraites','sante','immigration','securite','climat','logement','impots','education','services'];
+const THL=()=>[...TH_ORDER.map(k=>[TH[k].route,TH[k].lab]),['devise','Liberté, égalité, fraternité'],['democratie','Démocratie']];
+function vAccueil(){
+  const n=ACT().length;
+  const tile=(h,ic,t,x)=>`<a class="tile" href="#${h}">${ICO[ic]}<span><b>${t}</b><small>${x}</small></span></a>`;
+  const sh=(t,h,l)=>`<div class="sh"><h2>${t}</h2>${h?`<a href="#${h}">${l}</a>`:''}</div>`;
+  return `<h1 class="sr">Comparateur de programmes, présidentielle 2027</h1>
+  <div class="hsearch">${ICO.loupe}<label for="hq" class="sr">Chercher un·e candidat·e ou un sujet</label><input id="hq" type="search" placeholder="Chercher un nom ou un sujet" autocomplete="off" enterkeyhint="search"></div><div id="hres" aria-live="polite"></div>
+  <div class="tiles">${tile('candidats','gens',`Les ${n} candidatures`,'Fiches, programmes, votes de leur camp')}${tile('effets','toi','Ce que ça change pour vous','Salaire, retraite, aides, selon votre situation')}${tile('comparer','sujets','Comparer par sujet',`${THEMES.length} sujets, côte à côte`)}${tile('barometre','vote','Promesses et votes','Ce qu\'ils promettent, ce que leur camp a voté')}</div>
+  <section>${sh('Les grands sujets','comparer','Tous les sujets')}<div class="hs">${TOP.map(id=>{const t=THEMES.find(x=>x.id===id);return t?`<a class="subj" href="#comparer-${id}"><b>${esc(t.t)}</b><small>${parle(id)} candidat·es en parlent</small></a>`:''}).join('')}</div></section>
+  <section>${sh('Les thermomètres','comprendre','Tout comprendre')}<p class="note">Chaque programme noté avec la même grille, de très défavorable à très favorable.</p><div class="tiles th">${THL().map(([h,l])=>`<a class="tile sm" href="#${h}">${ICO.th}<span><b>${esc(l)}</b></span></a>`).join('')}</div></section>
+  <section>${sh('Les candidatures','candidats','Toutes les fiches')}<p class="note">${ORDRE==='alea'?'Dans un ordre tiré au sort à chaque visite.':'Dans l\'ordre choisi sur la page Candidats.'}</p><div class="names">${ACT().map(c=>`<a href="#c-${c.id}" style="--pc:${c.col}"><i></i><b>${esc(c.nom)}</b><small>${esc(c.parti)}</small></a>`).join('')}</div></section>
+  <p class="note hmeta">Site citoyen, non officiel, fait par le collectif <a href="#apropos">Voter sur pièces</a> · <a href="#methode">Comment nous évaluons</a></p>`;
+}
+function hSearch(q){
+  const n=norm(q).split(/\s+/).filter(Boolean);const ok=x=>{const s=norm(x);return n.every(w=>s.includes(w))};
+  const r=[...CANDS.filter(c=>ok(c.nom+' '+c.parti)).map(c=>[`c-${c.id}`,c.nom,c.parti+(c.retire?' · candidature retirée':'')]),
+    ...THEMES.filter(t=>ok(t.t)).map(t=>[`comparer-${t.id}`,t.t,`Sujet · ${parle(t.id)} candidat·es en parlent`]),
+    ...THL().filter(x=>ok(x[1]+' thermomètre')).map(x=>[x[0],'Thermomètre : '+x[1],'Chaque programme noté avec la même grille']),
+    ...FICHES.filter(f=>ok(f.t)).map(f=>[`savoir-${f.id}`,f.t,'En savoir plus'])].slice(0,10);
+  return r.length?`<ul class="hres">${r.map(([h,t,x])=>`<li><a href="#${h}"><b>${esc(t)}</b><small>${esc(x)}</small></a></li>`).join('')}</ul>`:`<p class="note">Rien ne correspond. Essayez un nom ou un mot comme « retraite », « école », « climat ».</p>`;
 }
 
 
@@ -189,12 +227,19 @@ function vCand(c){
 function rowB(r){const ok=r.s===1,half=r.s===.5;const cls=ok?'v':half?'o':'r';
   return `<li><div class="row" style="justify-content:space-between"><b>${esc(r.prom)}</b>${pill(cls,ok?'Cohérent':half?'Abstention':'Écart')}</div><div class="sub">Vote : ${esc(r.v.t)} (${esc(r.v.d)}) — attendu ${esc(PL[r.exp].toLowerCase())}, voté ${esc(PL[r.act].toLowerCase())} · <a href="${esc(r.v.u)}">détail</a></div>${r.why?`<div class="sub">${esc(r.why)}</div>`:''}</li>`}
 
+function vSujets(){
+  const L=THEMES.map(t=>[t,parle(t.id)]);
+  return `<p class="kick">Leurs propositions par sujet</p><h2>Les sujets</h2><p class="note" style="margin-top:0">${THEMES.length} sujets. Pour chacun : ce que propose chaque candidature, l'effet évalué, ce que leurs élus ont voté, et qui n'en parle pas.</p>
+  <div class="sujets">${L.map(([t,n])=>`<a class="subj" href="#comparer-${t.id}"><b>${esc(t.t)}</b><small>${n} candidat·es en parlent</small></a>`).join('')}</div>`;
+}
 function vComp(tid){
-  const t=THEMES.find(x=>x.id===tid)||THEMES[0];
+  if(!tid||!THEMES.some(x=>x.id===tid))return vSujets();
+  const t=THEMES.find(x=>x.id===tid);
   const chips=THEMES.map(x=>`<a class="chip" href="#comparer-${x.id}" aria-current="${x.id===t.id}">${esc(x.t)}</a>`).join('');
   const rank={v:0,o:1,g:3,r:2,n:1,x:4};
   let list=(st.sort==='spectre'?ORD0:ORD).map(c=>({c,x:POS[t.id][c.id],b:baro(c.id)}));
-  if(st.hide)list=list.filter(o=>o.x[2]!=='g'&&o.x[2]!=='x');
+  const vid=list.filter(o=>vide(o.x));
+  if(st.hide)list=list.filter(o=>!vide(o.x));
   if(st.sort==='impact')list.sort((a,b)=>rank[a.x[2]]-rank[b.x[2]]);
   const lap=o=>o.b.n?(o.b.pts+1)/(o.b.n+2):-1;
   if(st.sort==='coh')list.sort((a,b)=>lap(b)-lap(a));
@@ -205,25 +250,27 @@ function vComp(tid){
   const cols=ORD.filter(c=>c.grp||c.id==='zemmour');
   const hasIns=t.votes.some(id=>VB[id].ins);
   const vt=t.votes.length?`<h3>Ce que leurs élus ont voté sur ce thème</h3><div class="scroll"><table><thead><tr><th>Vote</th>${cols.map(c=>`<th>${esc(c.nom.split(' ').slice(-1)[0])}</th>`).join('')}</tr></thead><tbody>${t.votes.map(id=>{const v=VB[id];return `<tr><td class="vt"><a href="${esc(v.u)}">${esc(v.t)}</a><div class="note">${esc(v.ch)}, ${esc(v.d)} · ${esc(v.res)}</div>${v.note?`<div class="note">${esc(v.note)}${v.insU?` <a href="${esc(v.insU)}">source</a>`:''}</div>`:''}</td>${cols.map(c=>vcell(v,c)).join('')}</tr>`}).join('')}</tbody></table></div>${hasIns?`<p class="note">* Contre jugé insuffisant : le groupe a voté contre une mesure allant dans le sens de sa promesse mais moins loin, et il a voté la version plus forte quand elle a été soumise au vote. Ni coloré, ni compté.</p>`:''}`:`<p class="note">Pas de vote retenu sur ce thème pour l'instant.</p>`;
-  return `<h2>Comparateur par thème</h2>
-  <div class="ctl"><label for="thm">Thème</label><select id="thm">${THEMES.map(x=>`<option value="${x.id}"${x.id===t.id?' selected':''}>${esc(x.t)}</option>`).join('')}</select></div>
-  <div class="ctl"><label for="srt">Ordre</label><select id="srt"><option value="ordre"${!['spectre','coh','impact'].includes(st.sort)?' selected':''}>comme à l'accueil (tirage au sort par défaut)</option><option value="spectre"${st.sort==='spectre'?' selected':''}>de l'extrême gauche à l'extrême droite (programme)</option><option value="coh"${st.sort==='coh'?' selected':''}>par cohérence dit / voté</option><option value="impact"${st.sort==='impact'?' selected':''}>par effet pour le plus grand nombre</option></select>
-  <label><input type="checkbox" id="hide"${st.hide?' checked':''}> Masquer ceux sans mesure</label><label><input type="checkbox" id="col"${st.col?' checked':''}> Couleurs d'évaluation</label></div>
+  return `<a class="back" href="#comparer">← Tous les sujets</a><p class="kick">Leurs propositions par sujet</p><h2 style="margin-top:2px">${esc(t.t)}</h2>
+  <div class="ctl"><label for="thm">Changer de sujet</label><select id="thm">${THEMES.map(x=>`<option value="${x.id}"${x.id===t.id?' selected':''}>${esc(x.t)}</option>`).join('')}</select></div>
+  <p class="cnt"><b>${parle(t.id)} candidat·es en parlent</b> sur ${ACT().length}</p>
+  <details class="opts"><summary>Options d'affichage</summary><div class="ctl"><label for="srt">Ordre</label><select id="srt"><option value="ordre"${!['spectre','coh','impact'].includes(st.sort)?' selected':''}>comme à l'accueil (tirage au sort par défaut)</option><option value="spectre"${st.sort==='spectre'?' selected':''}>de l'extrême gauche à l'extrême droite (programme)</option><option value="coh"${st.sort==='coh'?' selected':''}>par cohérence dit / voté</option><option value="impact"${st.sort==='impact'?' selected':''}>par effet pour le plus grand nombre</option></select>
+  <label><input type="checkbox" id="hide"${st.hide?' checked':''}> Masquer ceux qui n'en parlent pas</label><label><input type="checkbox" id="col"${st.col?' checked':''}> Couleurs d'évaluation</label></div></details>
   ${t.neutral?'':colNote()}
   ${t.neutral?`<p class="note">Thème non coloré : ${esc(t.nw||'les effets se répartissent trop différemment selon les situations pour être classés.')}</p>`:''}
   ${t.note?`<div class="panel">${t.note}</div>`:''}
   ${fichesFor(t.id).length?`<div class="row">${fichesFor(t.id).map(f=>`<a class="savoir" href="#savoir-${f.id}">En savoir plus : ${esc(f.s||f.t)}</a>`).join('')}</div>`:''}
   ${t.id==='santenv'?`<div class="panel"><b>Ce que dit la science.</b> L'Inserm (2021) établit une présomption forte de lien entre l'exposition professionnelle aux pesticides et les lymphomes non hodgkiniens, le myélome multiple, le cancer de la prostate et la maladie de Parkinson, et relie l'exposition des mères pendant la grossesse à des leucémies et tumeurs cérébrales de l'enfant (<a href="${SRC.inserm}">Inserm</a>). Le CIRC (OMS) classe le PFOA, un PFAS, cancérogène pour l'humain (<a href="${SRC.iarc}">CIRC, 2023</a>). Pour l'acétamipride de la loi Duplomb, le risque étudié est surtout neurologique, pas le cancer (<a href="${SRC.aceAN}">Assemblée nationale</a>).<div class="note" style="margin-top:6px">En Europe, le règlement qui visait à diviser par deux l'usage des pesticides a été enterré le 22 nov. 2023 (299 contre, 207 pour) : la droite le jugeait trop contraignant, la gauche a refusé une version vidée de sa substance (<a href="${SRC.sur23}">source</a>). Votes européens affichés : position des élus du parti de chaque candidat.</div></div>`:''}
   ${t.id==='institutions'?`<div class="panel"><b>Le thermomètre démocratique.</b> Pour chaque candidature, une couleur résume ce que le programme ferait aux juges, au Parlement, aux élections et aux libertés, avec la même règle pour tous. <a class="savoir" href="#democratie">La Ve République, ses leviers et notre méthode</a></div>`:''}
-  ${t.id==='egalite'?'<p class="note">Programmes : seules les mesures vérifiées sont affichées (programmes publiés, rubrique Institutions & société de votons-2027.fr). Les autres candidats n\'ont pas de mesure relevée à ce jour sur ce sujet.</p>':''}
   ${(()=>{const n=ORD.filter(c=>POS[t.id][c.id][2]!=='x').length;return n<ORD.length?`<p class="note">Thème vérifié pour ${n} candidatures sur ${ORD.length}. Les autres portent la mention « Pas encore vérifié » : nous n'avons pas encore cherché, ce qui ne veut pas dire qu'il n'y a aucune proposition.</p>`:''})()}
   ${t.id==='justice'?`<div class="panel"><b>Où est l'argent de la fraude ?</b> La fraude sociale est estimée à 14 Md€ par an, dont 52 % aux cotisations (surtout le travail dissimulé, côté employeurs et indépendants) et 36 % aux prestations (<a href="${SRC.hcfips}">HCFiPS, janv. 2026</a>). L'évasion fiscale coûterait 80 à 120 Md€ par an selon des estimations d'associations et de syndicats reprises par l'Assemblée nationale ; la France n'en a pas d'estimation officielle (<a href="${SRC.evasion}">vie-publique.fr</a>). En 2025, les contrôles fiscaux ont réclamé 17,1 Md€ (<a href="${SRC.controleFiscal}">ministère de l'Économie</a>).</div>`:''}
   ${t.id==='discrim'?`<div class="panel"><b>Ce que montrent les données.</b> Les jeunes hommes perçus comme noirs ou arabes avaient 20 fois plus de risques d'être contrôlés par la police (<a href="${SRC.ddd2017}">Défenseur des droits, 2017</a>) ; dans l'enquête de 2024, ils restent 4 fois plus exposés à un contrôle et 12 fois plus à un contrôle poussé, avec fouille ou palpation (<a href="${SRC.ddd2024}">Défenseur des droits, 2025</a>). La Cour européenne des droits de l'homme a condamné la France pour contrôle d'identité discriminatoire le 26 juin 2025 (<a href="${SRC.cedh2025}">vie-publique.fr</a>). En 2024, le Conseil constitutionnel a jugé contraire à la Constitution une proposition qui conditionnait des prestations sociales des étrangers à cinq ans de résidence ou 30 mois de travail (<a href="${SRC.ripCC}">vie-publique.fr</a>).</div>`:''}
   ${t.id==='securite'?`<p class="note">Les grenades de désencerclement utilisées en maintien de l'ordre sont classées en catégorie A2, celle des « matériels de guerre » (<a href="${SRC.grenadesA2}">Politis</a>).</p>`:''}
   ${t.id==='services'?'<p class="note">Baisser un impôt ou supprimer des postes change ce que l\'État peut financer : moins de recettes, c\'est moins de services publics ou plus de dette. Vert : plus de services publics ; rouge : moins d\'agents ou de services.</p>':''}
   ${t.id==='impots'?'<p class="note">Équité de l\'impôt : on regarde qui paie, selon ses revenus et son patrimoine. Vert : l\'effort demandé augmente avec la richesse.</p>':''}
-  <div class="${st.col?'':'nocol'}">${offers}${vt}</div>
-  <p class="note">Positions : <a href="${esc(t.src)}">votons-2027.fr</a> (documents de campagne datés) et <a href="${SRC.ifrap}">comparateur Ifrap</a>. Une source de 2022 ou 2024 signale qu'aucun texte 2027 n'a été publié sur le sujet.</p>`;
+  <div class="${st.col?'':'nocol'}">${offers}${(()=>{const g=vid.filter(o=>o.x[2]!=='x'),x=vid.filter(o=>o.x[2]==='x');const l=a=>a.map(o=>`<a href="#c-${o.c.id}">${esc(o.c.nom)}</a>`).join(', ');
+    return st.hide&&vid.length?`<div class="rien">${g.length?`<p><b>Rien trouvé dans les documents de :</b> ${l(g)}.</p>`:''}${x.length?`<p><b>Pas encore vérifié :</b> ${l(x)}.</p>`:''}<p class="note">Ne rien trouver ne veut pas dire que la personne n'a pas d'avis : seulement que ce n'est pas écrit dans ses documents. Le détail de ce qui a été lu est sur sa fiche.</p></div>`:''})()}${vt}</div>
+  <p class="note">Sources : indiquées sur chaque ligne, d'abord les sites et documents officiels des candidatures. Sans programme 2027, on prend les documents de campagne de 2026, puis le programme de 2022, et la ligne le dit.</p>
+  <p><a class="btn k" href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent('Erreur ou oubli : '+t.t)}">Signaler une erreur ou un oubli</a></p>`;
 }
 
 function vBaro(){
@@ -634,8 +681,9 @@ function vAbout(){return vAbout0()+vMethod().replace('<h2>Méthode</h2>','<h2 id
 const PATHMODE=document.documentElement.dataset.routing==='path';
 const slugOf=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const CSLUG=Object.fromEntries(CANDS.map(c=>[slugOf(c.nom),c.id]));
-const h2p=h=>{h=h||'candidats';let a='';const k=h.indexOf('#');if(k>=0){a=h.slice(k);h=h.slice(0,k)}
-  if(h==='candidats')return '/'+a;
+const h2p=h=>{h=h||'accueil';let a='';const k=h.indexOf('#');if(k>=0){a=h.slice(k);h=h.slice(0,k)}
+  if(h==='accueil')return '/'+a;
+  if(h==='candidats')return '/candidats/'+a;
   if(h==='methode')return '/a-propos/#methode';
   if(h.startsWith('c-')&&CB[h.slice(2)])return '/candidat/'+slugOf(CB[h.slice(2)].nom)+'/'+a;
   if(h==='comparer')return '/comparateur/';
@@ -645,7 +693,7 @@ const h2p=h=>{h=h||'candidats';let a='';const k=h.indexOf('#');if(k>=0){a=h.slic
   {const P=Object.values(PRGS).find(P=>h===P.base||h.startsWith(P.base+'-'));if(P&&CB[P.cid]){const r=h.slice(P.base.length+1);return '/programme/'+slugOf(CB[P.cid].nom)+'/'+(r?r+'/':'')+a}}
   return '/'+h+'/'+a};
 const p2h=p=>{const q=decodeURIComponent(p).replace(/^\/+|\/+$/g,'').split('/');
-  if(!q[0]||q[0]==='index.html')return 'candidats';
+  if(!q[0]||q[0]==='index.html')return 'accueil';
   if(q[0]==='candidat'&&CSLUG[q[1]])return 'c-'+CSLUG[q[1]];
   if(q[0]==='theme'&&q[1])return 'comparer-'+q[1];
   if(q[0]==='comparateur')return 'comparer';
@@ -653,11 +701,12 @@ const p2h=p=>{const q=decodeURIComponent(p).replace(/^\/+|\/+$/g,'').split('/');
   if(q[0]==='a-propos')return 'apropos';
   if(q[0]==='programme'&&CSLUG[q[1]]){const P=Object.values(PRGS).find(P=>P.cid===CSLUG[q[1]]);if(P)return P.base+(q[2]?'-'+q[2]:'')}
   return q[0]};
-const curH=()=>PATHMODE?p2h(location.pathname):(decodeURIComponent(location.hash.slice(1))||'candidats');
+const curH=()=>PATHMODE?p2h(location.pathname):(decodeURIComponent(location.hash.slice(1))||'accueil');
 const fixLinks=root=>{if(!PATHMODE||!root)return;root.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h)a.setAttribute('href',h2p(h))})};
 function go(h){if(PATHMODE){history.pushState(null,'',h2p(h));route();window.scrollTo(0,0)}else location.hash=h}
 const cut=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1).replace(/\s+\S*$/,'')+'…':x};
-const META={candidats:["Présidentielle 2027 : comparer les programmes des candidats","Programmes, votes à l'Assemblée, budgets et sondages : toutes les candidatures à la présidentielle 2027, comparées avec les mêmes règles et une source pour chaque fait."],
+const META={accueil:["Présidentielle 2027 : comparer les programmes des candidats","Programmes, votes à l'Assemblée, budgets et sondages : toutes les candidatures à la présidentielle 2027, comparées avec les mêmes règles et une source pour chaque fait."],
+ candidats:["Les candidatures à la présidentielle 2027 : fiches et programmes","Programmes, votes à l'Assemblée, budgets et sondages : toutes les candidatures à la présidentielle 2027, comparées avec les mêmes règles et une source pour chaque fait."],
  effets:["Présidentielle 2027 : ce que les programmes changent pour vous","Salaire, retraite, impôts, aides : ce que chaque programme de la présidentielle 2027 changerait selon votre situation, avec les sources."],
  barometre:["Promesses et votes : les candidats à la présidentielle 2027 tiennent-ils parole ?","Chaque promesse écrite confrontée aux votes de son camp à l'Assemblée nationale, avec la même règle pour tous."],
  alignement:["Qui vote avec le gouvernement ? Les groupes de l'Assemblée face à la politique en cours","Part des projets de loi du gouvernement votés par chaque groupe parlementaire depuis 2024."],
@@ -693,10 +742,11 @@ function setMeta(h){if(!PATHMODE)return;let t,d;
   {let j=document.getElementById('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';document.head.appendChild(j)}
    const base=(SITE.url||location.origin).replace(/\/$/,''),url=base+h2p(h).replace(/#.*$/,'');
    const g=[{"@type":"WebSite","@id":base+"/#site","name":SITE.nom,"url":base+"/","inLanguage":"fr-FR"},{"@type":"WebPage","url":url,"name":document.title,"description":desc,"inLanguage":"fr-FR","isPartOf":{"@id":base+"/#site"},"dateModified":"2026-12-26"}];
-   if(h.startsWith('c-')&&CB[h.slice(2)]){const c=CB[h.slice(2)];g[1].about={"@type":"Person","name":c.nom,"memberOf":{"@type":"Organization","name":c.parti}};g.push({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Candidats","item":base+"/"},{"@type":"ListItem","position":2,"name":c.nom,"item":url}]})}
+   if(h.startsWith('c-')&&CB[h.slice(2)]){const c=CB[h.slice(2)];g[1].about={"@type":"Person","name":c.nom,"memberOf":{"@type":"Organization","name":c.parti}};g.push({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Candidats","item":base+"/candidats/"},{"@type":"ListItem","position":2,"name":c.nom,"item":url}]})}
    j.textContent=JSON.stringify({"@context":"https://schema.org","@graph":g})}
   let l=document.head.querySelector('link[rel="canonical"]');if(SITE.url){if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=SITE.url.replace(/\/$/,'')+h2p(h).replace(/#.*$/,'')}}
 const tabs=[...document.querySelectorAll('#tabs a')];
+const BB=document.getElementById('bbar');if(BB)BB.innerHTML=BBAR.map(([h,ic,l])=>`<a href="#${h}" data-t="${h}">${ICO[ic]}<span>${l}</span></a>`).join('');
 const MENU=document.getElementById('menu'),MENUP=document.getElementById('menuP');
 if(MENUP){const g=(t,l)=>`<span class="mg">${esc(t)}</span>`+l.map(([h,x])=>`<a href="#${h}" data-m="${h}">${esc(x)}</a>`).join('');
   MENUP.innerHTML=g('Rubriques',tabs.map(a=>[a.dataset.t,a.textContent]))+g('Thermomètres',[['devise','La devise : liberté, égalité, fraternité'],...TH_ORDER.map(k=>[TH[k].route,TH[k].lab]),['democratie','Démocratie']])+g('Le site',[['methode','Méthode'],['mentions-legales','Mentions légales']]);
@@ -718,11 +768,13 @@ function route(){
   else if(h==='comprendre'){tab='comprendre';html=vLearn()}
   else if(h==='apropos'){tab='apropos';html=vAbout()}
   else if(h==='mentions-legales'){tab='apropos';html=vLegal()}
+  else if(h==='candidats'){tab='candidats';html=vHome()}
   else if((html=prgRoute(h))!==null){}
-  else html=vHome();
+  else{tab='accueil';html=vAccueil()}
   main.innerHTML=html.replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»');fixLinks(main);setMeta(h);
   tabs.forEach(a=>a.setAttribute('aria-current',a.dataset.t===tab?'page':'false'));
-  if(MENU){MENU.open=false;MENUP.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.m===h||(h===''&&a.dataset.m==='candidats')?'page':'false'))}
+  if(BB)BB.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===tab||(a.dataset.t==='comprendre'&&tab==='comprendre')?'page':'false'));
+  if(MENU){MENU.open=false;MENUP.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.m===h||(h==='accueil'&&a.dataset.m==='accueil')?'page':'false'))}
   const at=tabs.find(a=>a.dataset.t===tab);if(at){const w=at.parentElement,x=at.offsetLeft-w.offsetLeft;if(x<w.scrollLeft||x+at.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=x-12}
   {const PC=Object.values(PRGS).find(p=>h===p.base+'-calcul');if(PC){drawCalc(PC);fixLinks(main)}}
 }
@@ -730,7 +782,7 @@ function route(){
 const toAnchor=()=>{const m=location.hash==='#methode'&&document.getElementById('methode');if(m)m.scrollIntoView();return !!m};
 if(PATHMODE){
   if(location.hash.length>1&&location.hash!=='#methode')history.replaceState(null,'',h2p(decodeURIComponent(location.hash.slice(1))));
-  fixLinks(document.getElementById('tabs'));fixLinks(document.querySelector('footer'));if(MENUP)fixLinks(MENUP);
+  fixLinks(document.getElementById('tabs'));fixLinks(document.querySelector('footer'));fixLinks(BB);fixLinks(document.querySelector('header'));if(MENUP)fixLinks(MENUP);
   window.addEventListener('popstate',()=>{route();if(!toAnchor())window.scrollTo(0,0)});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
     const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;e.preventDefault();if(u.pathname===location.pathname&&u.hash){history.pushState(null,'',u.pathname+u.hash);toAnchor();return}
@@ -744,6 +796,7 @@ main.addEventListener('change',e=>{
   if(e.target.id==='csort'){st.csort=e.target.value;save();route()}
 });
 main.addEventListener('input',e=>{
+  if(e.target.id==='hq'){const o=document.getElementById('hres'),q=e.target.value.trim();o.innerHTML=q.length<2?'':hSearch(q);fixLinks(o);return}
   if(e.target.id!=='lq')return;const P=PRGS[e.target.dataset.prg]||PRGS.lfi;const q=e.target.value.trim(),out=document.getElementById('lres'),gr=document.getElementById('lgrid');
   if(q.length<2){out.innerHTML='';gr.style.display='';return}
   const n=norm(q).split(/\s+/).filter(Boolean);const r=P.ALL.filter(m=>{const s=norm(m.x+' '+m.t.t);return n.every(w=>s.includes(w))});
@@ -768,5 +821,5 @@ main.addEventListener('click',e=>{
   if(c){const lab=c.textContent;const done=ok=>{c.textContent=ok?'Copié ✓':'Copie impossible ici';setTimeout(()=>c.textContent=lab,1600)};try{navigator.clipboard.writeText(c.dataset.copy).then(()=>done(1),()=>done(0))}catch(err){done(0)}}
 });
 route();toAnchor();
-window.__cmp={climOf:c=>climOf(c),thOf:(k,c)=>thOf(k,c),ord:()=>ORD.slice(),h2p,p2h,routes:()=>[...TH_ORDER.map(k=>TH[k].route),'devise','democratie',...CANDS.map(c=>'c-'+c.id),...THEMES.map(t=>'comparer-'+t.id),...FICHES.map(f=>'savoir-'+f.id)].map(h2p),nth:THEMES.length};
+window.__cmp={climOf:c=>climOf(c),thOf:(k,c)=>thOf(k,c),ord:()=>ORD.slice(),h2p,p2h,routes:()=>['accueil','candidats',...TH_ORDER.map(k=>TH[k].route),'devise','democratie',...CANDS.map(c=>'c-'+c.id),...THEMES.map(t=>'comparer-'+t.id),...FICHES.map(f=>'savoir-'+f.id)].map(h2p),nth:THEMES.length};
 }
