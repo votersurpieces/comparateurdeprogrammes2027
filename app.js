@@ -361,27 +361,55 @@ const EFF={g:['v','Gagnant·e'],m:['o','Effets mitigés'],p:['r','Perdant·e'],x
 function calcCell(pr,c){const e=pr.c[c.id];if(e)return e;
   return c.prog.s==='aucun'?['n',['lepen','roussel','zemmour'].includes(c.id)?'Pas de programme 2027 publié : rien à calculer.':'Pas de programme publié : rien à calculer.',null,'']:['x','Pas encore vérifié pour cette situation.',null,''];}
 function thEvTxt(){const n=Object.keys(DEV).length+(typeof DEV_VAGUE!=='undefined'?Object.keys(DEV_VAGUE).length:0);const w=['','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'][n]||String(n);return `Évaluées pour l'instant : ${w} candidatures, parmi les mieux placées dans les sondages, sources officielles à l'appui. Les autres suivront, dans l'ordre des sondages. Même règle pour toutes : sans programme 2027, on prend d'abord ses documents de campagne de 2026, puis son programme de 2022, et la fiche le signale.`}
+/* v41 : « Pour vous » en trois colonnes de cases à cocher ; chaque case renvoie aux sujets qui la concernent */
+const casesSel=()=>{if(!Array.isArray(st.cases)){st.cases=st.calc?(Object.values(CASE).find(c=>c.calc===st.calc)?[Object.values(CASE).find(c=>c.calc===st.calc).id]:[]):[]}return st.cases.filter(id=>CASE[id])};
+function profBlock(pr){
+  let rows=ORD.filter(c=>!c.nondecl).map(c=>({c,e:calcCell(pr,c)}));
+  if(st.csort==='gain'){const o={g:0,m:1,p:2,x:3,n:4};rows.sort((a,b)=>(o[a.e[0]]-o[b.e[0]])||((b.e[2]||0)-(a.e[2]||0)))}
+  else{const o={g:0,m:0,p:0,x:1,n:2};rows=rows.map((r,i)=>({...r,i})).sort((a,b)=>(o[a.e[0]]-o[b.e[0]])||a.i-b.i)}
+  const nums=rows.filter(r=>r.e[2]!=null).slice().sort((a,b)=>b.e[2]-a.e[2]);const mx=Math.max(1,...nums.map(r=>Math.abs(r.e[2])));
+  const chart=nums.length?`<h4>Gain mensuel estimé</h4>${nums.map(r=>hbar(r.c.nom,r.e[2],mx,(r.e[2]>0?'+':'')+r.e[2]+' € par mois','')).join('')}<p class="note">Seulement quand le montant découle d'un chiffre annoncé par le ou la candidat·e.</p>`:'';
+  const eb=EBREF[pr.id];
+  const ebH=eb?`<p>${esc(eb.b)}</p><div class="traj"><div class="panel"><b>À gauche</b><p>${esc(eb.g)}</p></div><div class="panel"><b>À droite et à l'extrême droite</b><p>${esc(eb.d)}</p></div></div>${eb.x?`<div class="panel">${eb.x}</div>`:''}`:'';
+  const known=rows.filter(r=>r.e[0]!=='x'&&r.e[0]!=='n');
+  return `${pr.d||pr.now?`<p class="note" style="margin-top:0">${pr.d?esc(pr.d)+'. ':''}${pr.now?esc(pr.now):''}${pr.u?` <a href="${esc(pr.u)}">source</a>`:''}</p>`:''}${ebH}${chart}
+  <h4>Candidat·e par candidat·e</h4><ul class="list ${st.col?'':'nocol'}">${known.map(({c,e})=>{const ef=EFF[e[0]];return `<li class="crow" style="--pc:${c.col}"><div class="row" style="justify-content:space-between"><a href="#c-${c.id}"><b>${esc(c.nom)}</b></a>${pill(ef[0],ef[1])}</div>${e[2]!=null?`<div class="eur ${e[2]>=0?'okv':'qn'}">${e[2]>0?'+':''}${e[2]} € par mois</div>`:''}<div>${esc(e[1])}${e[4]?` <a class="note" href="${esc(e[4])}">source</a>`:''}</div>${e[3]?`<div class="sub">${esc(e[3])}</div>`:''}</li>`}).join('')}</ul>
+  ${rows.length>known.length?`<p class="note">Pas encore calculé pour : ${rows.filter(r=>r.e[0]==='x'||r.e[0]==='n').map(r=>esc(r.c.nom)).join(', ')}. Leurs mesures sur ces sujets sont dans la liste plus bas.</p>`:''}`;
+}
+function calcRes(){
+  const sel=casesSel().map(id=>CASE[id]);
+  if(!sel.length)return `<div class="empty-box">Cochez une ou plusieurs cases : les résultats s'affichent ici.</div>`;
+  const ths=[...new Set(sel.flatMap(c=>c.th))].map(id=>THEMES.find(t=>t.id===id)).filter(Boolean);
+  const calcs=[...new Set(sel.map(c=>c.calc).filter(Boolean))].map(id=>EFFETS.find(p=>p.id===id)).filter(Boolean);
+  const waits=sel.filter(c=>c.wait);
+  const K={v:'fav',o:'mit',r:'def',n:'nc',g:'ne'};
+  let rows=ACT().map((c,i)=>{const it=ths.map(t=>({t,x:POS[t.id][c.id]}));const n={fav:0,mit:0,def:0,nc:0,ne:0,rien:0};
+    it.forEach(({x})=>{if(vide(x))n.rien++;else n[K[x[2]]||'ne']++});
+    const cp=calcs.map(pr=>({pr,e:calcCell(pr,c)})).filter(o=>o.e[0]!=='x'&&o.e[0]!=='n');return {c,it,n,cp,i}});
+  if(st.csort==='gain')rows.sort((a,b)=>(b.n.fav-b.n.def)-(a.n.fav-a.n.def)||a.i-b.i);
+  const sum=n=>[[n.fav,'v','favorable'],[n.mit,'o','mitigé'],[n.def,'r','défavorable'],[n.nc+n.ne,'g','non évalué']].filter(x=>x[0]).map(([k,cl,l])=>`<span class="pill ${cl}">${k} ${l}${k>1&&l!=='non évalué'?'s':''}</span>`).join('')+(n.rien?`<span class="note">${n.rien} sans mesure</span>`:'');
+  const cards=rows.map(({c,it,n,cp})=>`<li class="crow pv" style="--pc:${c.col}"><div class="row" style="justify-content:space-between;align-items:baseline"><a href="#c-${c.id}"><b>${esc(c.nom)}</b></a><span class="note">${esc(c.parti)}</span></div>
+    ${cp.length?`<div class="row pvc">${cp.map(({pr,e})=>`<span class="pvk">${esc(pr.l)} :</span>${pill(EFF[e[0]][0],EFF[e[0]][1]+(e[2]!=null?` (${e[2]>0?'+':''}${e[2]} €/mois)`:''))}`).join('')}</div>`:''}
+    <div class="row pvs">${sum(n)}</div>
+    <details class="pvd"><summary>Ses mesures sur ${ths.length>1?`vos ${ths.length} sujets`:'ce sujet'}</summary>${it.map(({t,x})=>`<div class="pvi"><div class="row" style="justify-content:space-between;gap:8px"><a href="#comparer-${t.id}"><b>${esc(t.t)}</b></a>${vide(x)?'<span class="note">rien trouvé</span>':x[2]==='n'?pill('g','Non coloré'):pill(x[2],lvl(x[2],t.id))}</div>${vide(x)?'':`<div class="tx">${esc(x[0])}</div>${x[1]?`<div class="src">${esc(x[1])}</div>`:''}`}</div>`).join('')}</details></li>`).join('');
+  return `<div class="pvsel"><b>${sel.length} case${sel.length>1?'s':''} cochée${sel.length>1?'s':''} :</b> ${sel.map(c=>`<button type="button" class="tag" data-uncase="${c.id}" aria-label="Décocher ${esc(c.l)}">${esc(c.l)} <span aria-hidden="true">×</span></button>`).join('')} <button type="button" class="lnk" data-uncase="*">Tout décocher</button></div>
+  <h3>Candidat·e par candidat·e</h3>
+  <p class="note" style="margin-top:0">Sur les sujets qui vous concernent : ${ths.map(t=>`<a href="#comparer-${t.id}">${esc(t.t)}</a>`).join(' · ')}${calcs.length?`, et le calcul en euros pour : ${calcs.map(pr=>esc(pr.l)).join(', ')}`:''}.</p>
+  ${waits.length?`<p class="note">${waits.map(c=>esc(c.l)).join(', ')} : pas encore de sujet à part sur le site. En attendant, nous montrons les sujets les plus proches, qui n'en parlent pas toujours.</p>`:''}
+  <div class="ctl"><label for="csort">Ordre</label><select id="csort"><option value="spectre"${st.csort!=='gain'?' selected':''}>comme à l'accueil</option><option value="gain"${st.csort==='gain'?' selected':''}>le plus de mesures favorables d'abord</option></select></div>
+  <ul class="list ${st.col?'':'nocol'}">${cards}</ul>
+  ${calcs.length?`<h3>Le détail des calculs</h3>${calcs.map(pr=>`<details class="pvb"><summary>${esc(pr.l)}</summary>${profBlock(pr)}</details>`).join('')}`:''}
+  <p class="note">Les couleurs disent l'effet pour le plus grand nombre, ou pour l'égalité des droits selon le sujet : pas forcément pour vous. Lisez la mesure. Le calcul en euros ne tient pas compte des effets sur les prix, l'emploi ou les impôts.</p>`;
+}
+function pvUpd(){const r=document.getElementById('calcres');if(!r)return;r.innerHTML=calcRes();fixLinks(r);
+  const sel=new Set(casesSel());CASES.forEach(c=>{const n=c.g.reduce((k,[,it])=>k+it.filter(x=>sel.has(x[0])).length,0);const el=document.querySelector(`[data-cnt="${c.id}"]`);if(el)el.textContent=n?n+' cochée'+(n>1?'s':''):''})}
 function vCalc(){
-  const pr=EFFETS.find(p=>p.id===st.calc)||null;
-  const btns=EFFETS.map(p=>`<button type="button" data-prof="${p.id}" aria-pressed="${pr&&p.id===pr.id?'true':'false'}">${esc(p.l)}</button>`).join('');
-  let res='<div class="empty-box">Choisissez une situation ci-dessus.</div>';
-  if(pr){
-    let rows=ORD.map(c=>({c,e:calcCell(pr,c)}));
-    if(st.csort==='gain'){const o={g:0,m:1,p:2,x:3,n:4};rows.sort((a,b)=>(o[a.e[0]]-o[b.e[0]])||((b.e[2]||0)-(a.e[2]||0)))}
-    else{const o={g:0,m:0,p:0,x:1,n:2};rows=rows.map((r,i)=>({...r,i})).sort((a,b)=>(o[a.e[0]]-o[b.e[0]])||a.i-b.i)}
-    const nums=rows.filter(r=>r.e[2]!=null).slice().sort((a,b)=>b.e[2]-a.e[2]);const mx=Math.max(1,...nums.map(r=>Math.abs(r.e[2])));
-    const chart=nums.length?`<h3>Gain mensuel estimé</h3>${nums.map(r=>hbar(r.c.nom,r.e[2],mx,(r.e[2]>0?'+':'')+r.e[2]+' € par mois','')).join('')}<p class="note">Seulement quand le montant découle d'un chiffre annoncé par le ou la candidat·e.</p>`:'';
-    const eb=EBREF[pr.id];
-    const ebH=eb?`<div class="kid"><h3>En bref</h3><p style="margin:0">${esc(eb.b)}</p></div>
-    <h3>Deux trajectoires</h3><div class="traj"><div class="panel"><b>À gauche</b><p>${esc(eb.g)}</p></div><div class="panel"><b>À droite et à l'extrême droite</b><p>${esc(eb.d)}</p></div></div>${eb.x?`<div class="panel">${eb.x}</div>`:''}`:'';
-    res=`<div class="panel"><b>${esc(pr.l)}</b>${pr.d?' · '+esc(pr.d):''}${pr.now?`<div class="note" style="margin-top:4px">${esc(pr.now)}${pr.u?` <a href="${esc(pr.u)}">source</a>`:''}</div>`:''}</div>
-    ${ebH}${chart}
-    <h3>Candidat·e par candidat·e</h3><div class="ctl"><label for="csort">Ordre</label><select id="csort"><option value="spectre"${st.csort!=='gain'?' selected':''}>mesures connues d'abord (ordre de l'accueil)</option><option value="gain"${st.csort==='gain'?' selected':''}>gagnant·es d'abord</option></select></div>
-    <ul class="list ${st.col?'':'nocol'}">${rows.map(({c,e})=>{const ef=EFF[e[0]];return `<li class="crow" style="--pc:${c.col}"><div class="row" style="justify-content:space-between"><a href="#c-${c.id}"><b>${esc(c.nom)}</b></a>${pill(ef[0],ef[1])}</div>${e[2]!=null?`<div class="eur ${e[2]>=0?'okv':'qn'}">${e[2]>0?'+':''}${e[2]} € par mois</div>`:''}${e[0]==='x'||e[0]==='n'?`<div class="note">${esc(e[1])}</div>`:`<div>${esc(e[1])}</div>${e[3]?`<div class="sub">${esc(e[3])}</div>`:''}`}</li>`}).join('')}</ul>`;
-  }
-  return `<h2>Ce que ça change pour vous</h2><p class="lead">Choisissez votre situation : pour chaque candidat·e, les mesures qui vous concernent, si vous y gagnez ou y perdez, et le montant quand on peut le calculer.</p>
-  <div class="row choice">${btns}</div>${res}
-  <p class="note">Estimations à partir des programmes publiés, sans les effets sur les prix, l'emploi ou les impôts. Une même personne peut être dans plusieurs situations : regardez-les une par une.</p>`;
+  const sel=new Set(casesSel());const narrow=typeof matchMedia==='function'&&matchMedia('(max-width:759px)').matches;
+  const col=c=>{const n=c.g.reduce((k,[,it])=>k+it.filter(x=>sel.has(x[0])).length,0);
+    return `<details class="pcol" data-col="${c.id}"${!narrow||c.id==='qui'||n?' open':''}><summary><span>${esc(c.t)}</span><span class="pcn" data-cnt="${c.id}">${n?n+' cochée'+(n>1?'s':''):''}</span></summary>${c.g.map(([gt,it])=>`<fieldset class="pgrp">${gt?`<legend>${esc(gt)}</legend>`:`<legend class="sr">${esc(c.t)}</legend>`}<div class="cks">${it.map(([id,l])=>`<label class="ck"><input type="checkbox" data-case="${id}"${sel.has(id)?' checked':''}><span>${esc(l)}</span></label>`).join('')}</div></fieldset>`).join('')}</details>`};
+  return `<h2>Ce que ça change pour vous</h2><p class="lead">Cochez ce qui vous correspond, autant de cases que vous voulez.</p>
+  <div class="pcols">${CASES.map(col).join('')}</div>
+  <div id="calcres" aria-live="polite">${calcRes()}</div>`;
 }
 
 function vLearn(){
@@ -793,7 +821,8 @@ main.addEventListener('change',e=>{
   if(e.target.id==='hide'){st.hide=e.target.checked;save();route()}
   if(e.target.id==='col'){st.col=e.target.checked;save();route()}
   if(e.target.id==='thm'){go('comparer-'+e.target.value)}
-  if(e.target.id==='csort'){st.csort=e.target.value;save();route()}
+  if(e.target.dataset&&e.target.dataset.case){const id=e.target.dataset.case,cur=casesSel();st.cases=e.target.checked?[...cur.filter(x=>x!==id),id]:cur.filter(x=>x!==id);save();pvUpd();return}
+  if(e.target.id==='csort'){st.csort=e.target.value;save();if(document.getElementById('calcres')){pvUpd();return}route()}
 });
 main.addEventListener('input',e=>{
   if(e.target.id==='hq'){const o=document.getElementById('hres'),q=e.target.value.trim();o.innerHTML=q.length<2?'':hSearch(q);fixLinks(o);return}
@@ -812,6 +841,7 @@ main.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
   const od=e.target.closest('[data-ordre]');if(od){ORDRE=od.dataset.ordre==='sond'&&SBLACK?'alea':od.dataset.ordre;applyOrd();route();return}
   const pf=e.target.closest('[data-prof]');if(pf){st.calc=pf.dataset.prof;save();route();return}
+  const uc=e.target.closest('[data-uncase]');if(uc){const id=uc.dataset.uncase;st.cases=id==='*'?[]:casesSel().filter(x=>x!==id);save();document.querySelectorAll('[data-case]').forEach(i=>{i.checked=st.cases.includes(i.dataset.case)});pvUpd();return}
   const ec=e.target.closest('[data-eco]');
   if(ec){document.querySelectorAll('[data-eco]').forEach(b=>b.setAttribute('aria-pressed',b===ec?'true':'false'));const L=(ECO[ec.dataset.eco]||[]).filter(([id])=>CB[id]&&!CB[id].retire);
     const out=document.getElementById('ecoRes');out.innerHTML=`<ul class="list">${L.map(([id,t])=>`<li><a href="#c-${id}"><b>${esc(CB[id].nom)}</b></a><div class="sub">${esc(t)}</div></li>`).join('')}</ul><p class="note">Les autres candidat·es n'ont pas publié assez d'éléments chiffrés pour être placé·es.</p>`;fixLinks(out);return}

@@ -4699,3 +4699,117 @@ POS.groupes.philippe=NBW([POS.groupes.philippe[0],PE,POS.groupes.philippe[2],POS
 POS.commerce.philippe=NBW(["Protéger le marché européen face à la Chine : dans les secteurs stratégiques, imposer aux entreprises chinoises des transferts de technologie, des quotas de production et des coentreprises ; un prix du carbone aux frontières européennes ; achever le marché unique européen et l'union des marchés de capitaux",PE,POS.commerce.philippe[2],POS.commerce.philippe[3]||""]);
 POS.logement.arthaud=NBW(["Pas de mesure sur le logement : son dépliant de campagne dénonce les « loyers exorbitants » sans rien proposer","Dépliant de campagne, 3 nov. 2026, nathalie-arthaud.info","g",POS.logement.arthaud[3]||""]);
 })();
+
+/* ===== v41 : « Pour vous » en trois colonnes, cases à cocher (2 janv. 2027).
+   Chaque case renvoie aux sujets qui la concernent (th) et, quand il existe, au calcul déjà fait pour cette situation (calc = id d'EFFETS).
+   wait : sujet pas encore créé ; en attendant, on montre les sujets les plus proches et on le dit. ===== */
+const CASES=[
+ {id:'qui',t:'Qui je suis',g:[
+  ['Mon âge',[
+   ['lyceen','Lycéen·ne',['education','jeunesse']],
+   ['etudiant','Étudiant·e',['jeunesse','education','logement'],'etudiant'],
+   ['jeune','Moins de 30 ans',['jeunesse','travail','logement']],
+   ['retraite','Retraité·e',['retraites','sante','salaires'],'retraite'],
+   ['dependance','Personne âgée en perte d\'autonomie',['sante','handicap','services']]]],
+  ['Moi',[
+   ['femme','Femme ou personne non binaire',['egalite','discrim','sante']],
+   ['lgbt','Personne LGBTQIA+',['discrim','famille','egalite']],
+   ['trans','Personne trans',['discrim','sante']],
+   ['aah','Personne handicapée',['handicap','services'],'aah'],
+   ['religion','Je porte un signe religieux',['laicite','discrim']],
+   ['resident','Je vis en France sans la nationalité française',['immigration','discrim'],'resident'],
+   ['binational','Binational·e',['immigration','discrim']]]],
+  ['Ma famille',[
+   ['parent','Parent',['famille','education'],'parent'],
+   ['solo','Parent solo',['famille','salaires','logement'],'parent'],
+   ['nombreuse','Famille nombreuse',['famille','impots']],
+   ['seule','Je veux faire un enfant seule',['famille','sante','discrim']],
+   ['femmes','Couple de femmes',['famille','discrim']],
+   ['copar','Coparentalité',['famille']],
+   ['recompo','Famille recomposée',['famille','impots']],
+   ['enceinte','J\'attends un enfant',['famille','sante','travail']],
+   ['aidant','Proche aidant·e',['handicap','sante','travail']]]],
+  ['Où je vis',[
+   ['campagne','À la campagne',['territoires','services','transports','sante']],
+   ['quartier','Dans un quartier populaire',['services','securite','discrim','logement']],
+   ['outremer','En outre-mer',['outremer','services']],
+   ['voiture','Je dépends de ma voiture',['transports','salaires','climat']]]],
+  ['Mon logement',[
+   ['locataire','Locataire',['logement']],
+   ['hlm','En HLM ou en attente d\'un HLM',['logement','services']],
+   ['proprio','Propriétaire',['logement','impots']],
+   ['sanslogis','Sans logement stable',['logement','services']]]]]},
+ {id:'job',t:'Mon travail, mes revenus',g:[
+  ['Mes revenus',[
+   ['smic','Au Smic',['salaires','impots','travail'],'smic'],
+   ['r2000','Moins de 2 000 € net par mois',['salaires','impots']],
+   ['r4000','De 2 000 à 4 000 € net par mois',['salaires','impots']],
+   ['r4000p','Plus de 4 000 € net par mois',['impots','salaires']],
+   ['chomage','Au chômage ou au RSA',['travail','salaires'],'chomage'],
+   ['apl','Je touche les APL ou la prime d\'activité',['logement','salaires']]]],
+  ['Mon statut',[
+   ['ouvrier','Ouvrier·e',['salaires','travail','retraites']],
+   ['employe','Employé·e',['salaires','travail']],
+   ['cadre','Cadre',['impots','travail','retraites']],
+   ['precaire','En intérim ou en CDD',['travail','salaires']],
+   ['apprenti','Apprenti·e',['jeunesse','travail','education']],
+   ['fonction','Agent·e du service public',['services','salaires'],'fonction'],
+   ['cheminot','Cheminot·e (SNCF)',['transports','retraites','services']],
+   ['auto','Auto-entrepreneur·e',['tpe','impots'],'auto'],
+   ['artisan','Artisan·e',['tpe','impots']],
+   ['commercant','Commerçant·e',['tpe','impots','commerce']],
+   ['tpe','Patron·ne de TPE ou de PME',['tpe','impots'],'tpe'],
+   ['liberal','Profession libérale',['tpe','impots']],
+   ['plateforme','Livreur·euse ou chauffeur·euse de plateforme',['travail','numerique']]]],
+  ['Mon métier',[
+   ['soignant','Soignant·e',['sante','services','salaires']],
+   ['aidedom','Aide à domicile',['handicap','sante','salaires']],
+   ['enseignant','Enseignant·e',['education','services','salaires']],
+   ['police','Policier·e ou gendarme',['securite','justice']],
+   ['militaire','Militaire',['europe','monde']],
+   ['pompier','Pompier·e volontaire',['pompiers']],
+   ['culture','Intermittent·e, métiers de la culture',['culture'],'culture'],
+   ['auteur','Artiste-auteur·e',['culture','tpe']],
+   ['agri_petit','Agriculteur·rice, petite ou moyenne exploitation',['agri','commerce','santenv'],'agri_petit'],
+   ['agri_grand','Agriculteur·rice, grande exploitation',['agri','commerce','santenv'],'agri_grand'],
+   ['peche','Pêcheur·euse',['mer','commerce']],
+   ['routier','Chauffeur·euse routier·e',['transports','travail']]]],
+  ['Mon avenir',[
+   ['ia','Mon métier est menacé par l\'IA',['numerique','travail']],
+   ['futur','Bientôt à la retraite',['retraites'],'futur'],
+   ['penible','Métier pénible ou carrière longue',['retraites','travail']],
+   ['trous','Carrière avec des trous (chômage, temps partiel, enfants)',['retraites','travail','egalite']]]]]},
+ {id:'val',t:'Ce qui compte pour moi',g:[
+  ['',[
+   ['v_climat','Le climat',['climat'],'ecolo'],
+   ['v_biodiv','La biodiversité et les pesticides',['santenv','agri']],
+   ['v_eau','L\'eau',['santenv','agri','climat'],null,1],
+   ['v_alim','L\'agriculture et l\'alimentation',['agri']],
+   ['v_pa','Le pouvoir d\'achat',['salaires']],
+   ['v_sante','La santé et les déserts médicaux',['sante']],
+   ['v_mentale','La santé mentale',['sante'],null,1],
+   ['v_ecole','L\'école',['education']],
+   ['v_jeunes','Les jeunes',['jeunesse']],
+   ['v_sport','Le sport',['sport']],
+   ['v_culture','La culture',['culture']],
+   ['v_animaux','Le bien-être animal',['animaux']],
+   ['v_mer','La mer',['mer']],
+   ['v_femmes','Les droits des femmes',['egalite']],
+   ['v_lgbt','Les droits LGBTQIA+',['discrim','famille'],null,1],
+   ['v_discrim','Les discriminations',['discrim']],
+   ['v_laicite','La laïcité',['laicite']],
+   ['v_securite','La sécurité',['securite']],
+   ['v_justice','La justice',['justice']],
+   ['v_demo','La démocratie',['institutions']],
+   ['v_ia','Le numérique et l\'IA',['numerique']],
+   ['v_europe','L\'Europe et la défense',['europe']],
+   ['v_monde','La paix et la politique étrangère',['monde']],
+   ['v_immig','L\'immigration',['immigration']],
+   ['v_logement','Le logement',['logement']],
+   ['v_transports','Les transports',['transports']],
+   ['v_impots','Les impôts',['impots']],
+   ['v_services','Les services publics',['services']],
+   ['v_handicap','Le handicap',['handicap']]]]]}];
+const CASE={};CASES.forEach(col=>col.g.forEach(([gt,it])=>it.forEach(([id,l,th,calc,wait])=>{CASE[id]={id,l,th,calc:calc||null,wait:!!wait,col:col.id}})));
+/* Correction : dans cinq calculs, le lien de la source était rangé à la place du montant (il s'affichait « https://… € par mois »). On le range en source. */
+EFFETS.forEach(p=>Object.values(p.c).forEach(e=>{if(typeof e[2]==='string'&&/^https?:/.test(e[2])){e[4]=e[2];e[2]=null}}));
